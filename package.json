@@ -8,6 +8,9 @@
     "start": "next start",
     "lint": "next lint"
   },
+  "prisma" : {
+    "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} scripts/seed.ts"
+  },
   "dependencies": {
     "@clerk/nextjs": "^4.29.10",
     "@hookform/resolvers": "^3.3.4",
