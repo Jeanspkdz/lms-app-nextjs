@@ -5,7 +5,7 @@ import { UploadDropzone } from "@/lib/uploadthing"
 import { toast } from "sonner"
 
 interface FileUploadProps {
-  onChange: (url? : string) => void
+  onChange: (url? : string) => void // To update url in backend
   endpoint: keyof typeof ourFileRouter
 }
 
@@ -13,7 +13,7 @@ export const FileUpload = ({onChange, endpoint}: FileUploadProps) => {
   return (
     <UploadDropzone
       endpoint={endpoint}
-      onClientUploadComplete={(res) => {
+      onClientUploadComplete={(res, ) => {
         console.log(res);
         
         onChange(res?.[0].url)
