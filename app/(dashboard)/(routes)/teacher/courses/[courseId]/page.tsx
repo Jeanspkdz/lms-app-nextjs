@@ -1,5 +1,10 @@
 import { redirect } from "next/navigation";
-import { CircleDollarSign, LayoutDashboard, ListChecks } from "lucide-react";
+import {
+  CircleDollarSign,
+  File,
+  LayoutDashboard,
+  ListChecks,
+} from "lucide-react";
 import { auth } from "@clerk/nextjs";
 
 import { db } from "@/lib/db";
@@ -9,6 +14,7 @@ import { DescriptionForm } from "./_components/description-form";
 import { ImageForm } from "./_components/image-form";
 import { CategoryForm } from "./_components/category-form";
 import { PriceForm } from "./_components/price-form";
+import { AttachmentForm } from "./_components/attachment-form";
 
 export default async function CouseIdPage({
   params,
@@ -25,6 +31,13 @@ export default async function CouseIdPage({
     where: {
       id: params.courseId,
     },
+    include: {
+      attachments: {
+        orderBy: {
+          createdAt: "desc"  
+        }
+      }
+    }
   });
 
   if (!course) {
@@ -86,35 +99,30 @@ export default async function CouseIdPage({
         <div className="space-y-6">
           <div>
             <div className="flex items-center gap-x-2">
-              <IconBadge
-                icon={ListChecks}
-              />
-              <h2 className="text-xl">
-                Course Chapters
-              </h2>
+              <IconBadge icon={ListChecks} />
+              <h2 className="text-xl">Course Chapters</h2>
             </div>
 
-            <div>
-              Todo: Chapters
-            </div>
+            <div>Todo: Chapters</div>
           </div>
 
           <div>
             <div className="flex items-center gap-x-2">
-              <IconBadge
-                icon={CircleDollarSign}
-              />
+              <IconBadge icon={CircleDollarSign} />
               <h2 className="text-xl">Sell your Course</h2>
             </div>
 
-            <PriceForm
-              initialData={course}
-              courseId={course.id}
-            />
-
+            <PriceForm initialData={course} courseId={course.id} />
           </div>
 
+          <div>
+            <div className="flex items-center gap-x-2">
+              <IconBadge icon={File} />
+              <h2 className="text-xl">Resources & Attachments</h2>
+            </div>
 
+            <AttachmentForm initialData={course} courseId={course.id} />
+          </div>
         </div>
       </div>
     </div>
