@@ -15,6 +15,7 @@ import { ImageForm } from "./_components/image-form";
 import { CategoryForm } from "./_components/category-form";
 import { PriceForm } from "./_components/price-form";
 import { AttachmentForm } from "./_components/attachment-form";
+import { ChaptersForm } from "./_components/chapters-form";
 
 export default async function CouseIdPage({
   params,
@@ -32,12 +33,17 @@ export default async function CouseIdPage({
       id: params.courseId,
     },
     include: {
+      chapters: {
+        orderBy: {
+          position: "asc"
+        }
+      },
       attachments: {
         orderBy: {
-          createdAt: "desc"  
-        }
-      }
-    }
+          createdAt: "desc",
+        },
+      },
+    },
   });
 
   if (!course) {
@@ -56,6 +62,7 @@ export default async function CouseIdPage({
     course.imageUrl,
     course.price,
     course.categoryId,
+    course.chapters.some(chapter => chapter.isPublished)
   ];
 
   const totalFields = requiredFields.length;
@@ -103,7 +110,7 @@ export default async function CouseIdPage({
               <h2 className="text-xl">Course Chapters</h2>
             </div>
 
-            <div>Todo: Chapters</div>
+            <ChaptersForm initialData={course} courseId={course.id} /> 
           </div>
 
           <div>

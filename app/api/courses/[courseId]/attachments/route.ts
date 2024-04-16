@@ -13,7 +13,6 @@ export async function POST(
     }
 
     const {url} = await req.json()
-    console.log(url);
     
 
     const {courseId} = params
