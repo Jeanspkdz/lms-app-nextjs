@@ -3,8 +3,6 @@
 import { Course, Prisma } from "@prisma/client";
 import axios from "axios";
 import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
 
 import { ImageIcon, Pencil, PlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
