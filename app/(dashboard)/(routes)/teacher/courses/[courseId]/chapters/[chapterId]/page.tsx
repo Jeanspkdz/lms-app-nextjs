@@ -5,6 +5,7 @@ import { ArrowLeft, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ChapterTitleForm } from "./_components/chapter-title-form";
+import { ChapterDescriptionForm } from "./_components/chapter-description-form";
 
 export default async function ChapterIdPage({
   params,
@@ -69,6 +70,12 @@ export default async function ChapterIdPage({
             </div>
 
             <ChapterTitleForm
+              chapterId={chapterId}
+              courseId={courseId}
+              initialData={chapter}
+            />
+
+            <ChapterDescriptionForm
               chapterId={chapterId}
               courseId={courseId}
               initialData={chapter}
