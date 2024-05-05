@@ -1,12 +1,13 @@
 import { IconBadge } from "@/components/icon-badge";
 import { db } from "@/lib/db";
 import { auth } from "@clerk/nextjs";
-import { ArrowLeft, Eye, LayoutDashboard } from "lucide-react";
+import { ArrowLeft, Eye, LayoutDashboard, Video } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ChapterTitleForm } from "./_components/chapter-title-form";
 import { ChapterDescriptionForm } from "./_components/chapter-description-form";
 import { ChapterAccessForm } from "./_components/chapter-access-form";
+import { ChapterVideoForm } from "./_components/chapter-video-form";
 
 export default async function ChapterIdPage({
   params,
@@ -33,6 +34,9 @@ export default async function ChapterIdPage({
   if (!chapter) {
     return redirect("/");
   }
+
+  console.log(chapter);
+  
 
   const requiredFields = [chapter.title, chapter.description, chapter.videoUrl];
 
@@ -98,6 +102,21 @@ export default async function ChapterIdPage({
             />
           </div>
         </div>
+
+        <div>
+          <div className="flex items-center gap-x-2">
+            <IconBadge icon={Video}/>
+            <h2 className="text-xl">Add a Video</h2>
+          </div>
+
+          <ChapterVideoForm
+            chapterId={chapterId}
+            courseId={courseId}
+            initialData={chapter}
+          />
+
+        </div>
+
       </div>
     </div>
   );

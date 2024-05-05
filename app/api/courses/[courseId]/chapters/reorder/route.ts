@@ -12,7 +12,6 @@ export async function PUT(
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
 
     const { reorderedData}: {reorderedData: { id: string; position: number }[]} = await req.json();
-    console.log(reorderedData);
     
 
     const ownerCourse = await db.course.findUnique({
