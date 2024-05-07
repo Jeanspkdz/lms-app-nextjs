@@ -1,0 +1,63 @@
+import { db } from "@/lib/db";
+import { isAuth, isCourseOwner } from "@/utils/db";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function PATCH(
+  req: NextRequest,
+  { params }: { params: { courseId: string; chapterId: string } }
+) {
+  try {
+    const { chapterId, courseId } = params;
+
+    const userId = await isAuth();
+    if (!userId) return new NextResponse("Unauthorized", { status: 401 });
+
+    const courseOwner = await isCourseOwner({ courseId, userId });
+    if (!courseOwner) return new NextResponse("Unauthorized", { status: 401 });
+
+    //Find current chapter
+    const currentChapter = await db.chapter.findUnique({
+      where: {
+        id: chapterId,
+        courseId,
+      },
+    });
+
+    //Update state
+    const updatedChapter = await db.chapter.update({
+      where: {
+        id: chapterId,
+        courseId,
+      },
+      data: {
+        isPublished: !currentChapter?.isPublished,
+      },
+    });
+
+    //Check if the course have more than 1 chapter published to change isPublished to false
+    const numPublishedChapters = await db.chapter.count({
+      where: {
+        course: {
+          id: courseId,
+        },
+        isPublished: true,
+      },
+    });
+
+    if (numPublishedChapters === 0) {
+      await db.course.update({
+        where: {
+          id: courseId,
+        },
+        data: {
+          isPublished: false,
+        },
+      });
+    }
+
+    return NextResponse.json(updatedChapter);
+  } catch (error) {
+    console.log("[CHAPTER_ID_STATE]", error);
+    return new NextResponse("Internal Error", { status: 500 });
+  }
+}

@@ -8,7 +8,6 @@ import { toast } from "sonner";
 import axios from "axios";
 import { z } from "zod";
 import MuxPlayer from "@mux/mux-player-react"
-
 import { Button } from "@/components/ui/button";
 import { FileUpload } from "@/components/file-upload";
 
@@ -70,6 +69,7 @@ export const ChapterVideoForm = ({ initialData, courseId, chapterId }: ChapterVi
             <MuxPlayer
               playbackId={initialData.muxData?.playbackId || ""}
             />
+            {/* <ReactPlayer url={initialData.videoUrl || ""} muted controls/> */}
           </div>
         ))}
 

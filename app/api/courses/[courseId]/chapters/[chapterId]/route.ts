@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { auth } from "@clerk/nextjs";
 import { NextRequest, NextResponse } from "next/server";
 import { Chapter } from "@prisma/client";
+import { isAuth, isCourseOwner } from "@/utils/db";
 
 const mux = new Mux({
   tokenId: process.env.MUX_TOKEN_ID,
@@ -16,19 +17,15 @@ export async function PATCH(
   try {
     const { chapterId, courseId } = params;
 
-    const { userId } = auth();
-    const { isPublished, ...values } : Chapter = await req.json();
-
+    const userId  = await isAuth();
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
-
-    const ownCourse = await db.course.findUnique({
-      where: {
-        id: courseId,
-        userId,
-      },
-    });
+    
+    const ownCourse = await isCourseOwner({courseId, userId})
     if (!ownCourse) return new NextResponse("Unauthorized", { status: 401 });
+    
+    const { isPublished, ...values }: Chapter = await req.json();
 
+    //Updated chapter
     const chapter = await db.chapter.update({
       where: {
         id: chapterId,
@@ -39,7 +36,6 @@ export async function PATCH(
       },
     });
 
-
     // If the user update their video
     if (values.videoUrl) {
       const existingMuxData = await db.muxData.findFirst({
@@ -47,8 +43,6 @@ export async function PATCH(
           chapterId,
         },
       });
-      console.log(existingMuxData);
-      
 
       if (existingMuxData) {
         //Delete previous videos
@@ -57,27 +51,95 @@ export async function PATCH(
       }
 
       const asset = await mux.video.assets.create({
-        input: [{url: values.videoUrl!}],
+        input: [{ url: values.videoUrl! }],
         playback_policy: ["public"],
         test: false,
-      })
-  
-  
+      });
+
       await db.muxData.create({
         data: {
           chapterId,
-          assetId: asset.id, // To handle get and delete
+          assetId: asset.id, // To handle get and delete actions
           playbackId: asset.playback_ids?.[0].id, // To stream and give permissions
+        },
+      });
+    }
+
+    return NextResponse.json(chapter);
+
+  } catch (error) {
+    console.log("[COURSES_CHAPTER_ID]", error);
+    return new NextResponse("Internal Error", { status: 500 });
+  }
+}
+
+export async function DELETE(
+  req: NextRequest,
+  { params }: { params: { courseId: string; chapterId: string } }
+) {
+
+  try {
+
+    const { chapterId, courseId } = params;
+
+    const userId  = await isAuth();
+    if (!userId) return new NextResponse("Unauthorized", { status: 401 });
+
+    const ownCourse = await isCourseOwner({courseId, userId})
+    if (!ownCourse) return new NextResponse("Unauthorized", { status: 401 });
+
+    //Check if the chapter id exists
+    const chapter = await db.chapter.findUnique({
+      where: {
+        id: chapterId
+      },
+      include: {
+        muxData: true,
+      }
+    })
+
+    if(!chapter){
+      return new Response("Chapter Not Found", {status: 500})
+    }
+
+    if(chapter.muxData){
+      //Release memory in Mux Service
+      await mux.video.assets.delete(chapter.muxData?.assetId)
+    }
+
+    //Delete chapter
+    const chapterDeleted = await db.chapter.delete({
+      where: {
+        id: chapter.id
+      }
+    })
+
+    //Check if the course have more than 1 chapter published to change isPublished to false
+    const numPublishedChapters = await db.chapter.count({
+        where: {
+          course: {
+            id: courseId,
+          },
+          isPublished: true,
+        }
+    })
+
+    if(numPublishedChapters === 0){
+      await db.course.update({
+        where: {
+          id: courseId
+        },
+        data: {
+          isPublished: false
         }
       })
     }
 
+    return NextResponse.json(chapterDeleted)
 
- 
 
-    return NextResponse.json(chapter);
   } catch (error) {
-    console.log("[COURSES_CHAPTER_ID]", error);
-    return new NextResponse("Internal Error", { status: 500 });
+    console.log("[CHAPTER_ID_DELETE]", error);
+    return new NextResponse("Internal Error", {status: 500})
   }
 }

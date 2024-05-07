@@ -47,7 +47,7 @@ export const ChaptersList = ({
     if (!over) return;
     if (active.id === over.id) return;
 
-    //Found inded of both active and over chapters
+    //Find inded of both active and over chapters
     const activeIndex = chapters.findIndex(
       (chapter) => chapter.id === active.id
     );
