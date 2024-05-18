@@ -11,8 +11,9 @@ export async function PUT(
     const { userId } = auth();
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
 
-    const { reorderedData}: {reorderedData: { id: string; position: number }[]} = await req.json();
-    
+    const {
+      reorderedData,
+    }: { reorderedData: { id: string; position: number }[] } = await req.json();
 
     const ownerCourse = await db.course.findUnique({
       where: {
@@ -23,23 +24,19 @@ export async function PUT(
     if (!ownerCourse) return new NextResponse("Unauthorized", { status: 401 });
 
     //Change chapter's positions
-    reorderedData.forEach(async chapter => {
+    reorderedData.forEach(async (chapter) => {
       await db.chapter.update({
         where: {
           courseId: params.courseId,
           id: chapter.id,
         },
         data: {
-          position: chapter.position
-        }
-      })
-    })
+          position: chapter.position,
+        },
+      });
+    });
 
-
-    return new NextResponse("Success", {status:  200 })
-
-
-
+    return new NextResponse("Success", { status: 200 });
   } catch (error) {
     console.log("[REORDER]", error);
     return new NextResponse("Internal Error", { status: 500 });

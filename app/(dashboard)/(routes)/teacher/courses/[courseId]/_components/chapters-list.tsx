@@ -33,11 +33,17 @@ export const ChaptersList = ({
   onReorder,
 }: ChapterListProps) => {
   const [chapters, setChapters] = useState(items);
+  //Update when recieve new items prop
+  if(chapters !== items){
+    setChapters(items)
+  }
+
+  const [activeItem, setActiveItem] = useState<Chapter | null>(null);
+
   const usersId = useMemo(
     () => chapters.map((chapter) => chapter.id),
     [chapters]
   );
-  const [activeItem, setActiveItem] = useState<Chapter | null>(null);
 
   const handleDragEnd = (e: DragEndEvent) => {
     setActiveItem(null);

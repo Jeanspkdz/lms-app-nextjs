@@ -35,7 +35,6 @@ export async function POST(
       }
     })
 
-    console.log(lastChapter);
     
 
     const newPosition = lastChapter ? lastChapter.position + 1 : 1

@@ -38,7 +38,8 @@ export const ChaptersItem = ({ chapter , onEdit}: ChaptersItemProps) => {
       {...listeners}
       className={cn(
         "flex items-center gap-x-2 text-sm bg-slate-200 border-slate-300/25 border text-slate-700 rounded-md min-h-12 h-12",
-        isDragging && "border-slate-400  opacity-45 border"
+        isDragging && "border-slate-400  opacity-45 border",
+        chapter.isPublished && "border-r-sky-200 bg-sky-200/50"
       )}
       style={style}
     >
@@ -53,7 +54,7 @@ export const ChaptersItem = ({ chapter , onEdit}: ChaptersItemProps) => {
             <Grip className="w-5 h-5" />
           </div>
 
-          {chapter.title}
+          <p className={cn(chapter.isPublished && "text-sky-700")}>{chapter.title}</p>
 
           <div className="ml-auto pr-2 flex items-center gap-x-2">
             {chapter.isFree && <Badge>Free</Badge>}
