@@ -5,7 +5,7 @@ import {
   LayoutDashboard,
   ListChecks,
 } from "lucide-react";
-import { auth } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
 
 import { db } from "@/lib/db";
 import { IconBadge } from "@/components/icon-badge";
@@ -16,6 +16,8 @@ import { CategoryForm } from "./_components/category-form";
 import { PriceForm } from "./_components/price-form";
 import { AttachmentForm } from "./_components/attachment-form";
 import { ChaptersForm } from "./_components/chapters-form";
+import { CoursesActions } from "./_components/courses-actions";
+import { Banner } from "@/components/banner";
 
 export default async function CouseIdPage({
   params,
@@ -35,8 +37,8 @@ export default async function CouseIdPage({
     include: {
       chapters: {
         orderBy: {
-          position: "asc"
-        }
+          position: "asc",
+        },
       },
       attachments: {
         orderBy: {
@@ -62,76 +64,91 @@ export default async function CouseIdPage({
     course.imageUrl,
     course.price,
     course.categoryId,
-    course.chapters.some(chapter => chapter.isPublished)
+    course.chapters.some((chapter) => chapter.isPublished),
   ];
 
   const totalFields = requiredFields.length;
+  const isCompleted = requiredFields.every(Boolean);
   const completedFields = requiredFields.filter(Boolean).length;
 
   const completionText = `(${completedFields} / ${totalFields})`;
 
   return (
-    <div className="p-6">
-      <div className="flex items-center justify-between">
-        <div className="flex flex-col gap-y-2">
-          <h1 className="text-2xl font-medium">Course Setup</h1>
+    <>
+      {!course.isPublished && (
+        <Banner label="The course is unpublished. It will not be visible to the students" />
+      )}
 
-          <span>Complete all fields {completionText}</span>
+      <div className="p-6">
+        <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-y-2">
+            <h1 className="text-2xl font-medium">Course Setup</h1>
+
+            <span>Complete all fields {completionText}</span>
+          </div>
+
+          <div>
+            <CoursesActions
+              courseId={params.courseId}
+              disabled={!isCompleted}
+              isPublished={course.isPublished}
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-16">
+          <div>
+            <div className="flex items-center gap-x-2">
+              <IconBadge icon={LayoutDashboard} />
+              <h2 className="text-xl">Customize your Course</h2>
+            </div>
+
+            <TitleForm initialData={course} courseId={course.id} />
+
+            <DescriptionForm initialData={course} courseId={course.id} />
+
+            <ImageForm initialData={course} courseId={course.id} />
+
+            <CategoryForm
+              initialData={course}
+              courseId={course.id}
+              options={categories.map((cat) => ({
+                label: cat.name,
+                value: cat.id,
+              }))}
+            />
+          </div>
+
+          <div className="space-y-6">
+            <div>
+              <div className="flex items-center gap-x-2">
+                <IconBadge icon={ListChecks} />
+                <h2 className="text-xl">Course Chapters</h2>
+              </div>
+
+              <ChaptersForm initialData={course} courseId={course.id} />
+            </div>
+
+            <div>
+              <div className="flex items-center gap-x-2">
+                <IconBadge icon={CircleDollarSign} />
+                <h2 className="text-xl">Sell your Course</h2>
+              </div>
+
+              <PriceForm initialData={course} courseId={course.id} />
+            </div>
+
+            <div>
+              <div className="flex items-center gap-x-2">
+                <IconBadge icon={File} />
+                <h2 className="text-xl">Resources & Attachments</h2>
+              </div>
+
+              <AttachmentForm initialData={course} courseId={course.id} />
+            </div>
+          </div>
         </div>
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-16">
-        <div>
-          <div className="flex items-center gap-x-2">
-            <IconBadge icon={LayoutDashboard} />
-            <h2 className="text-xl">Customize your Course</h2>
-          </div>
-
-          <TitleForm initialData={course} courseId={course.id} />
-
-          <DescriptionForm initialData={course} courseId={course.id} />
-
-          <ImageForm initialData={course} courseId={course.id} />
-
-          <CategoryForm
-            initialData={course}
-            courseId={course.id}
-            options={categories.map((cat) => ({
-              label: cat.name,
-              value: cat.id,
-            }))}
-          />
-        </div>
-
-        <div className="space-y-6">
-          <div>
-            <div className="flex items-center gap-x-2">
-              <IconBadge icon={ListChecks} />
-              <h2 className="text-xl">Course Chapters</h2>
-            </div>
-
-            <ChaptersForm initialData={course} courseId={course.id} /> 
-          </div>
-
-          <div>
-            <div className="flex items-center gap-x-2">
-              <IconBadge icon={CircleDollarSign} />
-              <h2 className="text-xl">Sell your Course</h2>
-            </div>
-
-            <PriceForm initialData={course} courseId={course.id} />
-          </div>
-
-          <div>
-            <div className="flex items-center gap-x-2">
-              <IconBadge icon={File} />
-              <h2 className="text-xl">Resources & Attachments</h2>
-            </div>
-
-            <AttachmentForm initialData={course} courseId={course.id} />
-          </div>
-        </div>
-      </div>
-    </div>
+    </>
   );
 }

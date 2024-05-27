@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { auth } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(
@@ -7,7 +7,11 @@ export async function POST(
   { params }: { params: { courseId: string } }
 ) {
   try {
+    console.log("Creando");
+    
     const {userId} = auth()
+    console.log(userId);
+    
     if(!userId){
       return new NextResponse("Unauthorized", {status: 401})
     }

@@ -1,9 +1,8 @@
 import Mux from "@mux/mux-node";
 import { db } from "@/lib/db";
-import { auth } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 import { Chapter } from "@prisma/client";
-import { isAuth, isCourseOwner } from "@/utils/db";
 
 const mux = new Mux({
   tokenId: process.env.MUX_TOKEN_ID,
@@ -17,10 +16,15 @@ export async function PATCH(
   try {
     const { chapterId, courseId } = params;
 
-    const userId  = await isAuth();
+    const {userId}  = await auth();
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
     
-    const ownCourse = await isCourseOwner({courseId, userId})
+    const ownCourse = await db.course.findUnique({
+      where: {
+        id: courseId,
+        userId,
+      }
+    })
     if (!ownCourse) return new NextResponse("Unauthorized", { status: 401 });
     
     const { isPublished, ...values }: Chapter = await req.json();
@@ -82,10 +86,15 @@ export async function DELETE(
 
     const { chapterId, courseId } = params;
 
-    const userId  = await isAuth();
+    const {userId}  = await auth();
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
-
-    const ownCourse = await isCourseOwner({courseId, userId})
+    
+    const ownCourse = await db.course.findUnique({
+      where: {
+        id: courseId,
+        userId,
+      }
+    })
     if (!ownCourse) return new NextResponse("Unauthorized", { status: 401 });
 
     //Check if the chapter id exists

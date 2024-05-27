@@ -6,6 +6,7 @@ export const Logo = () => {
     <Image
       height={130}
       width={130}
+      // style={{width: "130px", height:"130px"}}
       alt="Logo"
       src={"/logo.svg"}
     />

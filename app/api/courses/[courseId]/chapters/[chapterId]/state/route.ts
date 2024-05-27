@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { isAuth, isCourseOwner } from "@/utils/db";
+import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function PATCH(
@@ -9,11 +9,16 @@ export async function PATCH(
   try {
     const { chapterId, courseId } = params;
 
-    const userId = await isAuth();
+    const { userId } = await auth();
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
 
-    const courseOwner = await isCourseOwner({ courseId, userId });
-    if (!courseOwner) return new NextResponse("Unauthorized", { status: 401 });
+    const ownCourse = await db.course.findUnique({
+      where: {
+        id: courseId,
+        userId,
+      },
+    });
+    if (!ownCourse) return new NextResponse("Unauthorized", { status: 401 });
 
     //Find current chapter
     const currentChapter = await db.chapter.findUnique({

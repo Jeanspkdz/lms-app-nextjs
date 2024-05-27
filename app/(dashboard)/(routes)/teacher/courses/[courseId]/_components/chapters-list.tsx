@@ -17,7 +17,7 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { ChaptersItem } from "./chapters-item";
 import { createPortal } from "react-dom";
 
@@ -32,11 +32,13 @@ export const ChaptersList = ({
   onEdit,
   onReorder,
 }: ChapterListProps) => {
+
+  const id = useId()
   const [chapters, setChapters] = useState(items);
   //Update when recieve new items prop
-  if(chapters !== items){
-    setChapters(items)
-  }
+  // if(chapters !== items){
+  //   setChapters(items)
+  // }
 
   const [activeItem, setActiveItem] = useState<Chapter | null>(null);
 
@@ -45,7 +47,7 @@ export const ChaptersList = ({
     [chapters]
   );
 
-  const handleDragEnd = (e: DragEndEvent) => {
+  const handleDragEnd = async (e: DragEndEvent) => {
     setActiveItem(null);
 
     const { over, active } = e;
@@ -53,7 +55,7 @@ export const ChaptersList = ({
     if (!over) return;
     if (active.id === over.id) return;
 
-    //Find inded of both active and over chapters
+    //Find index of both active and over chapters
     const activeIndex = chapters.findIndex(
       (chapter) => chapter.id === active.id
     );
@@ -62,15 +64,15 @@ export const ChaptersList = ({
 
     //Swap in the DOM
     const reorderedChapters = arrayMove(chapters, activeIndex, overIndex);
-    setChapters(reorderedChapters);
-
+    
     //Call to API
-    onReorder(
-      reorderedChapters.map((chapter, index) => ({
-        id: chapter.id,
-        position: index + 1,
-      }))
-    );
+      onReorder(
+        reorderedChapters.map((chapter, index) => ({
+          id: chapter.id,
+          position: index + 1,
+        }))
+      );
+      setChapters(reorderedChapters);
   };
 
   const handleDragStart = (e: DragStartEvent) => {
@@ -93,6 +95,7 @@ export const ChaptersList = ({
       onDragStart={handleDragStart}
       onDragEnd={handleDragEnd}
       sensors={sensors}
+      id={id} // Match id server and client side
     >
       <SortableContext items={usersId} strategy={verticalListSortingStrategy}>
         <div className="space-y-4">
@@ -102,7 +105,7 @@ export const ChaptersList = ({
         </div>
       </SortableContext>
 
-      {createPortal(
+      {activeItem && createPortal(
         <DragOverlay>
           {activeItem && <ChaptersItem chapter={activeItem} onEdit={onEdit} />}
         </DragOverlay>,
