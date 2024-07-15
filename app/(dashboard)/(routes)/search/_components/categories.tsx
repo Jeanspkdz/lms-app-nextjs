@@ -32,7 +32,7 @@ interface CategoriesProps {
 
 export const Categories = ({ items }: CategoriesProps) => {
   return (
-    <div className="flex gap-4 flex-wrap justify-center">
+    <div className="flex gap-4 flex-wrap justify-center mb-6">
       {items.map((item) => (
         <CategoryItem data={item} key={item.id} value={item.id} icon={iconsMap[item.name]} />
       ))}
