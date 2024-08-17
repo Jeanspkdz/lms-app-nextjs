@@ -2,10 +2,6 @@
 
 import { db } from "@/lib/db";
 
-interface getProgressProps {
-  userId: string;
-  courseId: string;
-}
 
 export async function getProgress({
   courseId,
@@ -15,7 +11,7 @@ export async function getProgress({
     // Get ;published chapter by course
     const publishedChapters = await db.chapter.findMany({
       where: {
-        id: courseId,
+        courseId: courseId,
         isPublished: true,
       },
     });

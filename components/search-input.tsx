@@ -1,11 +1,11 @@
 "use client"
 
+import { useEffect, useState } from "react";
+import { usePathname, useSearchParams, useRouter } from "next/navigation";
+import qs from "query-string";
 import { Search } from "lucide-react";
 import { Input } from "./ui/input";
-import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import { useDebounce } from "@/hooks/use-debounce";
-import { useEffect, useState } from "react";
-import qs from "query-string";
 
 export const SearchInput = () => {
   const pathname = usePathname()
@@ -17,6 +17,7 @@ export const SearchInput = () => {
   const [value,setValue] = useState("")
   const debounceValue  = useDebounce(value)
 
+  // TODO: a posibble Custom HOOK ? 
   useEffect(() => {
 
     const url = qs.stringifyUrl({
