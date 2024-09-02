@@ -3,6 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import { Chapter, Course, UserProgress } from "@prisma/client";
 import { redirect } from "next/navigation";
 import { CourseSidebarItem } from "./course-sidebar-item";
+import { CourseProgress } from "@/components/course-progress";
 
 interface CourseSidebarProps {
   course: Course & {
@@ -31,7 +32,6 @@ export const CourseSidebar = async ({
   });
 
   console.log(course);
-  
 
   return (
     <div className="h-full border-r flex flex-col overflow-y-auto shadow-sm">
@@ -39,6 +39,14 @@ export const CourseSidebar = async ({
         <h1 className="font-semibold">{course.title}</h1>
 
         {/* //Todo Check purchase and add progrees acordingly */}
+        {purchase && (
+          <div className="mt-10">
+              <CourseProgress
+                variant="success"
+                value={progressCount}
+              />
+          </div>
+        )}
       </div>
 
       <div className="flex flex-col w-full">

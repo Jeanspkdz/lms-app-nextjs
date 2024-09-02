@@ -3,11 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import axios from "axios";
-import { Toaster } from "@/components/ui/sonner";
 import MuxPlayer from "@mux/mux-player-react";
 import { Loader2, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useConfettiStore } from "@/hooks/use-confetti-store";
+import { toast } from "sonner";
 
 interface VideoPlayerProps {
   playbackId: string;
@@ -28,8 +28,36 @@ export const VideoPlayer = ({
   nextChapterId,
   title,
 }: VideoPlayerProps) => {
+  const [isReady, setIsReady] = useState(false);
 
-  const [isReady, setIsReady] = useState(false)
+  const router = useRouter();
+  const confetti = useConfettiStore();
+
+  const onChapterEnd = async () => {
+    try {
+      if (completeOnEnd) {
+        await axios.put(
+          `/api/courses/${courseId}/chapters/${chapterId}/progress`,
+          {
+            isCompleted: true,
+          }
+        );
+
+        if (nextChapterId) {
+          router.push(`/courses/${courseId}/chapters/${nextChapterId}`);
+        }
+
+        if (!nextChapterId) {
+          confetti.onOpen();
+        }
+
+        toast.success("Progress Updated");
+        router.refresh();
+      }
+    } catch (error) {
+      toast.error("Something Went Wrong");
+    }
+  };
 
   return (
     <div className="aspect-video relative">
@@ -44,12 +72,14 @@ export const VideoPlayer = ({
           <p className="text-sm">This Chapter is locked</p>
         </div>
       )}
-      {!isLocked  && (
+      {!isLocked && (
         <MuxPlayer
           title={title}
           className={cn(!isReady && "hidden")}
           onCanPlay={() => setIsReady(true)}
-          onEnded={() => {}}
+          onEnded={() => {
+            onChapterEnd();
+          }}
           autoPlay
           playbackId={playbackId}
         />

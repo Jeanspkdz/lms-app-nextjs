@@ -4,6 +4,7 @@ import Link from "next/link";
 import { IconBadge } from "./icon-badge";
 import { BookOpen } from "lucide-react";
 import { formatPrice } from "@/lib/format";
+import { CourseProgress } from "./course-progress";
 
 type CourseCard = Required<Pick<Course, "id" | "title" | "imageUrl" | "price">>;
 
@@ -37,7 +38,7 @@ export const CourseCard = ({
           <span className="text-xs text-muted-foreground">{category}</span>
 
           <div className="my-3 flex items-center gap-x-2 text-sm md:text-xs">
-            <div className="flex items-center gap-x-1 text-slate-100">
+            <div className="flex items-center gap-x-1 text-slate-500">
               <IconBadge size={"sm"} icon={BookOpen} />
               <span>{`${chaptersLength} ${
                 chaptersLength === 1 ? "Chapter" : "Chapters"
@@ -46,7 +47,11 @@ export const CourseCard = ({
           </div>
 
           {progress !== null ? (
-            "TODO //ProgressComponent"
+            <CourseProgress
+              value={progress}
+              size="sm"
+              variant={progress === 100 ? "success" : "default"}
+            />
           ) : (
             <span className="text-md md:text-sm font-medium text-slate-700">{formatPrice(price!)}</span>
           )}
