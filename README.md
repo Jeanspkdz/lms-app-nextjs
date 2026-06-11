@@ -1,36 +1,180 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# LMS App
+
+A full-stack Learning Management System built with Next.js. The app supports instructor course creation, paid course enrollment, protected video lessons, student progress tracking, and instructor revenue analytics.
+
+This project was built as a realistic online learning platform with separate student and teacher workflows, third-party service integrations, and a relational data model for courses, chapters, purchases, attachments, progress, and Stripe customers.
+
+## Overview
+
+LMS App lets instructors create and sell online courses while students browse available content, purchase access, watch video lessons, download resources, and track completion progress.
+
+The application combines a modern dashboard UI with server-side data fetching, authenticated routes, media processing, payments, and database-backed progress tracking.
+
+## Key Features
+
+### Authentication and Access Control
+
+- User authentication powered by Clerk.
+- Protected dashboard, teacher, and course routes.
+- Route-level authorization for course owners when editing course and chapter content.
+- Locked paid chapters for users who have not purchased a course.
+- Free preview support for selected chapters.
+
+### Instructor Course Management
+
+- Teacher dashboard for managing owned courses.
+- Course creation flow with editable title, description, image, category, price, attachments, and chapters.
+- Publishing checklist that requires key course fields before a course can be published.
+- Course publish and unpublish controls.
+- Chapter creation, editing, deletion, publishing, and unpublishing.
+- Drag-and-drop chapter reordering with persisted chapter positions.
+- File/resource attachments for course materials.
+- Rich text editing and preview for course and chapter descriptions.
+
+### Video Learning Experience
+
+- Video upload workflow integrated with UploadThing.
+- Mux integration for video asset creation, playback IDs, and streaming.
+- Mux Player-based lesson playback.
+- Automatic chapter completion when a purchased lesson video ends.
+- Automatic navigation to the next chapter when available.
+- Completion celebration when a student finishes the final chapter.
+
+### Student Learning Flow
+
+- Student dashboard showing courses in progress and completed courses.
+- Course browsing with category filtering and search.
+- Course cards with image, category, chapter count, price, and progress state.
+- Course sidebar and chapter navigation.
+- Progress indicators for purchased courses.
+- Manual mark-complete and mark-incomplete behavior for chapters.
+- Downloadable course attachments for enrolled students.
+
+### Payments and Purchases
+
+- Stripe Checkout integration for paid course enrollment.
+- Stripe customer records linked to authenticated users.
+- Webhook handling for completed checkout sessions.
+- Purchase records stored in the database after successful payment.
+- Duplicate purchase protection.
+
+### Instructor Analytics
+
+- Analytics dashboard for course creators.
+- Total sales count.
+- Total revenue calculation.
+- Revenue grouped by course.
+- Chart visualization using Recharts.
+
+## Tech Stack
+
+- **Framework:** Next.js 14, React 18, TypeScript
+- **Styling:** Tailwind CSS, shadcn-style UI components, Radix UI primitives
+- **Authentication:** Clerk
+- **Database:** MySQL with Prisma ORM
+- **Payments:** Stripe Checkout and Stripe webhooks
+- **Video:** Mux and Mux Player
+- **Uploads:** UploadThing
+- **Forms and Validation:** React Hook Form, Zod
+- **Tables and Charts:** TanStack Table, Recharts
+- **UI Feedback:** Sonner toasts, React Confetti
+- **Drag and Drop:** dnd-kit
+
+## Architecture Highlights
+
+- Uses the Next.js App Router with route groups for authentication, dashboard, teacher, and course areas.
+- Separates student-facing course pages from teacher course management pages.
+- Stores course structure in Prisma models for courses, categories, chapters, attachments, purchases, user progress, Mux metadata, and Stripe customers.
+- Uses API routes for course updates, chapter updates, checkout creation, webhook handling, upload handling, and progress updates.
+- Calculates student progress from completed published chapters.
+- Calculates teacher analytics from purchase records for courses owned by the current instructor.
+- Keeps payment fulfillment asynchronous through Stripe webhook events.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a local environment file and configure the required services:
+
+```bash
+cp .env.example .env
+```
+
+If this project does not include an `.env.example`, create `.env` manually using the variables listed below.
+
+Generate Prisma client and prepare the database:
+
+```bash
+npx prisma generate
+npx prisma db push
+npx prisma db seed
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the app at:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Environment Variables
 
-## Learn More
+The app depends on external services, so valid credentials are required to run all features locally.
 
-To learn more about Next.js, take a look at the following resources:
+```env
+DATABASE_URL=
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+UPLOADTHING_SECRET=
+UPLOADTHING_APP_ID=
 
-## Deploy on Vercel
+MUX_TOKEN_ID=
+MUX_TOKEN_SECRET=
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+STRIPE_API_KEY=
+STRIPE_WEBHOOK_SECRET=
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Available Scripts
+
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+```
+
+## Database
+
+The Prisma schema uses MySQL and includes models for:
+
+- Courses
+- Categories
+- Chapters
+- Mux video metadata
+- Attachments
+- User progress
+- Purchases
+- Stripe customers
+
+Seed data is provided for course categories such as Computer Science, Music, Fitness, Photography, Accounting, Engineering, and Filming.
+
+## Project Status
+
+This is a portfolio project focused on demonstrating full-stack product development with authentication, payments, media handling, course authoring, student progress, and analytics.
