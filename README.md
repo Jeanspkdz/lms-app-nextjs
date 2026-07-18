@@ -95,7 +95,7 @@ The application combines a modern dashboard UI with server-side data fetching, a
 Install dependencies:
 
 ```bash
-npm install
+pnpm install
 ```
 
 Create a local environment file and configure the required services:
@@ -109,15 +109,15 @@ If this project does not include an `.env.example`, create `.env` manually using
 Generate Prisma client and prepare the database:
 
 ```bash
-npx prisma generate
-npx prisma db push
-npx prisma db seed
+pnpm exec prisma generate
+pnpm exec prisma db push
+pnpm exec prisma db seed
 ```
 
 Run the development server:
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Open the app at:
@@ -154,10 +154,10 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 ## Available Scripts
 
 ```bash
-npm run dev
-npm run build
-npm run start
-npm run lint
+pnpm dev
+pnpm build
+pnpm start
+pnpm lint
 ```
 
 ## Database

@@ -1,9 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useMemo } from "react";
 
-import "react-quill/dist/quill.snow.css";
+import "react-quill-new/dist/quill.snow.css";
+
+const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 
 interface EditorProps {
   onChange: (value: string) => void;
@@ -11,12 +12,6 @@ interface EditorProps {
 }
 
 export const Editor = ({ value, onChange }: EditorProps) => {
-  //Defer loading
-  const ReactQuill = useMemo(
-    () => dynamic(() => import("react-quill"), { ssr: false }),
-    []
-  );
-
   return (
     <div className="bg-white">
       <ReactQuill theme="snow" value={value} onChange={onChange} />
