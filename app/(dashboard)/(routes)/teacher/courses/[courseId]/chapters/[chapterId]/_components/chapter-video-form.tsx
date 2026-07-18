@@ -69,7 +69,6 @@ export const ChapterVideoForm = ({ initialData, courseId, chapterId }: ChapterVi
             <MuxPlayer
               playbackId={initialData.muxData?.playbackId || ""}
             />
-            {/* <ReactPlayer url={initialData.videoUrl || ""} muted controls/> */}
           </div>
         ))}
 

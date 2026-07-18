@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { Attachment, Course } from "@prisma/client";
 import { redirect } from "next/navigation";
 
 export default async function CoursePage({
@@ -6,26 +7,18 @@ export default async function CoursePage({
 }: {
   params: Promise<{ courseId: string }>;
 }) {
-  const {courseId} = await params
-
+  const { courseId } = await params;
 
   const course = await db.course.findUnique({
     where: {
-      id: courseId
+      id: courseId,
     },
     include: {
-      chapters: {
-        where: {
-          isPublished: true
-        },
-        orderBy: {
-          position: "asc"
-        }
-      }
-    }
-  })
+      chapters: true,
+    },
+  });
 
-  if(!course) redirect("/") 
+  if (!course) redirect("/");
 
-  return redirect(`/courses/${courseId}/chapters/${course.chapters[0].id}`)
+  return redirect(`/courses/${courseId}/chapters/${course.chapters[0].id}`);
 }
