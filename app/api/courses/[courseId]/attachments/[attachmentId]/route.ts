@@ -4,11 +4,11 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { courseId: string; attachmentId: string } }
+  { params }: { params: Promise<{ courseId: string; attachmentId: string }> }
 ) {
   try {
-    const {courseId, attachmentId} = params
-    const {userId} = auth()
+    const {courseId, attachmentId} = await params
+    const {userId} = await auth()
     if(!userId){
       return new NextResponse("Unauthorized", {status: 401})
     }

@@ -9,7 +9,7 @@ import { CheckCircle, Clock } from "lucide-react"
 
 export default async function DashboardPage() {
 
-  const {userId} = auth()
+  const {userId} = await auth()
   if(!userId) return redirect("/")
 
   const {completedCourses, coursesInProgress} = await getDashboardCourses(userId)

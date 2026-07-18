@@ -5,10 +5,11 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { courseId: string } }
+  { params }: { params: Promise<{ courseId: string }> }
 ) {
   try {
-    const { userId } = auth();
+    const { userId } = await auth();
+    const { courseId } = await params;
     console.log("gaaaaa");
     console.log(userId);
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
@@ -20,7 +21,7 @@ export async function PUT(
 
     const ownerCourse = await db.course.findUnique({
       where: {
-        id: params.courseId,
+        id: courseId,
         userId,
       },
     });
@@ -30,7 +31,7 @@ export async function PUT(
     reorderedData.forEach(async (chapter) => {
       await db.chapter.update({
         where: {
-          courseId: params.courseId,
+          courseId,
           id: chapter.id,
         },
         data: {

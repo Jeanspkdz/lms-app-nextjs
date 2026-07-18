@@ -14,14 +14,14 @@ import { ChapterActions } from "./_components/chapter-actions";
 export default async function ChapterIdPage({
   params,
 }: {
-  params: { chapterId: string; courseId: string };
+  params: Promise<{ chapterId: string; courseId: string }>;
 }) {
-  const { userId } = auth();
+  const { userId } = await auth();
   if (!userId) {
     return redirect("/");
   }
 
-  const { courseId, chapterId } = params;
+  const { courseId, chapterId } = await params;
 
   const chapter = await db.chapter.findUnique({
     where: {

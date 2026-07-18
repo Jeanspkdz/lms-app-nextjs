@@ -11,15 +11,16 @@ export default async function LayoutCourseChapters({
   params,
 }: {
   children: React.ReactNode;
-  params: { courseId: string };
+  params: Promise<{ courseId: string }>;
 }) {
   // Validation
-  const { userId } = auth();
+  const { userId } = await auth();
+  const { courseId } = await params;
   if (!userId) redirect("/");
 
   const course = await db.course.findUnique({
     where: {
-      id: params.courseId,
+      id: courseId,
     },
     include: {
       chapters: {

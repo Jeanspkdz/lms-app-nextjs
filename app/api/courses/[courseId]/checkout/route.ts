@@ -6,10 +6,10 @@ import Stripe from "stripe";
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { courseId: string } }
+  { params }: { params: Promise<{ courseId: string }> }
 ) {
   try {
-    const { courseId } = params;
+    const { courseId } = await params;
 
     const user = await currentUser();
     if (!user || !user.id || !user.emailAddresses[0].emailAddress) {

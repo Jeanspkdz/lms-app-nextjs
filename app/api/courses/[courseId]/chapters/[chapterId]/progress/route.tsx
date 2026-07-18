@@ -4,11 +4,11 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { courseId: string; chapterId: string } }
+  { params }: { params: Promise<{ courseId: string; chapterId: string }> }
 ) {
   try {
-    const {courseId, chapterId} = params
-    const {userId} = auth()
+    const {courseId, chapterId} = await params
+    const {userId} = await auth()
     const {isCompleted} = await req.json()
     if(!userId) return new NextResponse("Unauthorized", {status: 401})
 

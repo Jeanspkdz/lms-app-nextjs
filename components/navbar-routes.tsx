@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { SearchInput } from "./search-input";
+import { Suspense } from "react";
 
 export const NavbarRoutes = () => {
   const pathname = usePathname();
@@ -18,7 +19,9 @@ export const NavbarRoutes = () => {
     <>
       {isSearchPage && (
         <div className="hidden md:block">
-          <SearchInput />
+          <Suspense fallback={null}>
+            <SearchInput />
+          </Suspense>
         </div>
       )}
 
@@ -37,7 +40,7 @@ export const NavbarRoutes = () => {
             </Button>
           </Link>
         )}
-        <UserButton afterSignOutUrl="/" />
+        <UserButton />
       </div>
     </>
   );

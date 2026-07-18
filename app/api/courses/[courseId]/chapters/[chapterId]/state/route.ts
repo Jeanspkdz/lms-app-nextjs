@@ -4,10 +4,10 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { courseId: string; chapterId: string } }
+  { params }: { params: Promise<{ courseId: string; chapterId: string }> }
 ) {
   try {
-    const { chapterId, courseId } = params;
+    const { chapterId, courseId } = await params;
 
     const { userId } = await auth();
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });

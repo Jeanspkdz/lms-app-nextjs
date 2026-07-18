@@ -22,9 +22,10 @@ import { Banner } from "@/components/banner";
 export default async function CouseIdPage({
   params,
 }: {
-  params: { courseId: string };
+  params: Promise<{ courseId: string }>;
 }) {
-  const { userId } = auth();
+  const { userId } = await auth();
+  const { courseId } = await params;
 
   if (!userId) {
     return redirect("/");
@@ -32,7 +33,7 @@ export default async function CouseIdPage({
 
   const course = await db.course.findUnique({
     where: {
-      id: params.courseId,
+      id: courseId,
     },
     include: {
       chapters: {
@@ -89,7 +90,7 @@ export default async function CouseIdPage({
 
           <div>
             <CoursesActions
-              courseId={params.courseId}
+              courseId={courseId}
               disabled={!isCompleted}
               isPublished={course.isPublished}
             />

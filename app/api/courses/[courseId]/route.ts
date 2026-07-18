@@ -8,10 +8,10 @@ const mux = new Mux({
   tokenSecret: process.env.MUX_TOKEN_SECRET,
 });
 
-export async function PATCH(req:NextRequest, {params}: {params: {courseId : string}}) {
+export async function PATCH(req:NextRequest, {params}: {params: Promise<{courseId : string}>}) {
   try {
-    const {userId} = auth()
-    const {courseId} = params
+    const {userId} = await auth()
+    const {courseId} = await params
     //JSON from Axios 
     const values = await req.json()
 
@@ -39,11 +39,11 @@ export async function PATCH(req:NextRequest, {params}: {params: {courseId : stri
 }
 
 
-export async function DELETE(req:NextRequest, {params} : {params : {courseId: string}}) {
+export async function DELETE(req:NextRequest, {params} : {params : Promise<{courseId: string}>}) {
   
   try {
-    const {userId} = auth()
-    const {courseId} = params
+    const {userId} = await auth()
+    const {courseId} = await params
 
     if(!userId){
       return new NextResponse("Unauthorized" , {status: 401})

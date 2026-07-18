@@ -4,10 +4,10 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { courseId: string } }
+  { params }: { params: Promise<{ courseId: string }> }
 ) {
   try {
-    const {userId} = auth()
+    const {userId} = await auth()
     if(!userId){
       return new NextResponse("Unauthorized", {status: 401})
     }
@@ -15,7 +15,7 @@ export async function POST(
     const {url} = await req.json()
     
 
-    const {courseId} = params
+    const {courseId} = await params
 
     //Verify if the user who is adding the new attachments is the owner of the current course
     const courseOwner = await db.course.findUnique({

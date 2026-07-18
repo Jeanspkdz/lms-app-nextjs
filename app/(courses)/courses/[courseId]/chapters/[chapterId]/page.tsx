@@ -11,11 +11,11 @@ import { CourseProgressButton } from "./_components/course-progress-button";
 export default async function CourseChapterPage({
   params,
 }: {
-  params: { courseId: string; chapterId: string };
+  params: Promise<{ courseId: string; chapterId: string }>;
 }) {
-  const { chapterId, courseId } = params;
+  const { chapterId, courseId } = await params;
 
-  const { userId } = auth();
+  const { userId } = await auth();
   if (!userId) redirect("/");
 
   const {

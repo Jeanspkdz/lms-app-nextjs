@@ -6,7 +6,7 @@ import { auth } from "@clerk/nextjs/server";
 import { db } from "@/lib/db";
 
 export default async function CoursesPage() {
-  const { userId } = auth().protect();
+  const { userId } = await auth.protect();
 
   const courses = await db.course.findMany({
     where: {

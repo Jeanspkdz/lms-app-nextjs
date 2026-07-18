@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 export async function POST(req:NextRequest) {
   
   try {
-    const authOb = auth()
+    const authOb = await auth()
     const {userId} = authOb
 
     const {title} = await req.json()

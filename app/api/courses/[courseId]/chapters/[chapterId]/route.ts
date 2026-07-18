@@ -11,10 +11,10 @@ const mux = new Mux({
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { courseId: string; chapterId: string } }
+  { params }: { params: Promise<{ courseId: string; chapterId: string }> }
 ) {
   try {
-    const { chapterId, courseId } = params;
+    const { chapterId, courseId } = await params;
 
     const {userId}  = await auth();
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
@@ -55,7 +55,7 @@ export async function PATCH(
       }
 
       const asset = await mux.video.assets.create({
-        input: [{ url: values.videoUrl! }],
+        inputs: [{ url: values.videoUrl! }],
         playback_policy: ["public"],
         test: false,
       });
@@ -79,12 +79,12 @@ export async function PATCH(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { courseId: string; chapterId: string } }
+  { params }: { params: Promise<{ courseId: string; chapterId: string }> }
 ) {
 
   try {
 
-    const { chapterId, courseId } = params;
+    const { chapterId, courseId } = await params;
 
     const {userId}  = await auth();
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });

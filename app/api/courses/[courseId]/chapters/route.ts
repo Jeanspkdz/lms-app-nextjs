@@ -4,12 +4,12 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { courseId: string } }
+  { params }: { params: Promise<{ courseId: string }> }
 ) {
   try {
     console.log("Creando");
     
-    const {userId} = auth()
+    const {userId} = await auth()
     console.log(userId);
     
     if(!userId){
@@ -18,7 +18,7 @@ export async function POST(
 
     const {title} = await req.json()
 
-    const {courseId} = params
+    const {courseId} = await params
     const courseOwner = await db.course.findUnique({
       where: {
         id: courseId,
