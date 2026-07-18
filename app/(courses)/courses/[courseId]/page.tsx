@@ -4,9 +4,9 @@ import { redirect } from "next/navigation";
 export default async function CoursePage({
   params,
 }: {
-  params: { courseId: string };
+  params: Promise<{ courseId: string }>;
 }) {
-  const {courseId} = params
+  const {courseId} = await params
 
 
   const course = await db.course.findUnique({
