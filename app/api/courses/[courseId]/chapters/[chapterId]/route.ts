@@ -3,11 +3,64 @@ import { db } from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 import { Chapter } from "@prisma/client";
+import { deleteMuxAssetIfUnreferenced } from "@/lib/mux-assets";
 
 const mux = new Mux({
   tokenId: process.env.MUX_TOKEN_ID,
   tokenSecret: process.env.MUX_TOKEN_SECRET,
 });
+
+const isMuxNotFoundError = (error: unknown) =>
+  typeof error === "object" &&
+  error !== null &&
+  "status" in error &&
+  error.status === 404;
+
+export async function GET(
+  _req: NextRequest,
+  { params }: { params: Promise<{ courseId: string; chapterId: string }> }
+) {
+  try {
+    const { chapterId, courseId } = await params;
+    const { userId } = await auth();
+
+    if (!userId) {
+      return new NextResponse("Unauthorized", { status: 401 });
+    }
+
+    const chapter = await db.chapter.findFirst({
+      where: {
+        id: chapterId,
+        courseId,
+        course: { userId },
+      },
+      include: {
+        muxData: true,
+      },
+    });
+
+    if (!chapter) {
+      return new NextResponse("Not Found", { status: 404 });
+    }
+
+    if (!chapter.muxData) {
+      return NextResponse.json({ status: "missing" });
+    }
+
+    try {
+      const asset = await mux.video.assets.retrieve(chapter.muxData.assetId);
+      return NextResponse.json({ status: asset.status });
+    } catch (error) {
+      if (isMuxNotFoundError(error)) {
+        return NextResponse.json({ status: "missing" });
+      }
+      throw error;
+    }
+  } catch (error) {
+    console.log("[CHAPTER_MUX_STATUS]", error);
+    return new NextResponse("Internal Error", { status: 500 });
+  }
+}
 
 export async function PATCH(
   req: NextRequest,
@@ -49,9 +102,8 @@ export async function PATCH(
       });
 
       if (existingMuxData) {
-        //Delete previous videos
-        await mux.video.assets.delete(existingMuxData.assetId);
         await db.muxData.delete({ where: { id: existingMuxData.id } });
+        await deleteMuxAssetIfUnreferenced(existingMuxData.assetId);
       }
 
       const asset = await mux.video.assets.create({
@@ -111,17 +163,16 @@ export async function DELETE(
       return new Response("Chapter Not Found", {status: 500})
     }
 
-    if(chapter.muxData){
-      //Release memory in Mux Service
-      await mux.video.assets.delete(chapter.muxData?.assetId)
-    }
-
     //Delete chapter
     const chapterDeleted = await db.chapter.delete({
       where: {
         id: chapter.id
       }
     })
+
+    if(chapter.muxData){
+      await deleteMuxAssetIfUnreferenced(chapter.muxData.assetId)
+    }
 
     //Check if the course have more than 1 chapter published to change isPublished to false
     const numPublishedChapters = await db.chapter.count({

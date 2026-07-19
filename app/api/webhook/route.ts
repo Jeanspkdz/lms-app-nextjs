@@ -23,30 +23,40 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  const session = event.data.object as Stripe.Checkout.Session;
-  //Extract the metadata
-  const userId = session.metadata?.userId;
-  const courseId = session.metadata?.courseId;
+  if (
+    event.type === "checkout.session.completed" ||
+    event.type === "checkout.session.async_payment_succeeded"
+  ) {
+    const session = event.data.object;
+    const userId = session.metadata?.userId;
+    const courseId = session.metadata?.courseId;
 
-  if (event.type === "checkout.session.completed") {
+    // Delayed payment methods emit async_payment_succeeded once funds clear.
+    if (session.payment_status !== "paid") {
+      return new NextResponse(null, { status: 200 });
+    }
+
     if (!userId || !courseId) {
       return new NextResponse("Webhook Error: Missing Metadata", {
         status: 400,
       });
     }
 
-    await db.purchase.create({
-      data: {
+    // Stripe can retry a webhook, so recording a purchase must be idempotent.
+    await db.purchase.upsert({
+      where: {
+        userId_courseId: {
+          courseId,
+          userId,
+        },
+      },
+      create: {
         courseId,
         userId,
       },
+      update: {},
     });
-  } else {
-    return new NextResponse(
-      `Webhook Error: Unhandled event type ${event.type}`,
-      { status: 200 }
-    );
   }
 
-  return new NextResponse(null, {status: 200})
+  return new NextResponse(null, { status: 200 });
 }

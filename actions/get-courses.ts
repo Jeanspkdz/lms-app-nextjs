@@ -16,9 +16,9 @@ export async function getCourses({ title, userId, categoryId }: getCourses) {
     const courses = await db.course.findMany({
       where: {
         title: {
-          search: title,
+          contains: title,
+          mode: "insensitive",
         },
-        userId,
         categoryId,
         isPublished: true,
       },

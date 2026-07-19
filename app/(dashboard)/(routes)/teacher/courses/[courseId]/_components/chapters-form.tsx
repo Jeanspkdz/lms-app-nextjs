@@ -50,6 +50,7 @@ export const ChaptersForm = ({ initialData, courseId }: ChaptersFormProps) => {
     try {
       await axios.post(`/api/courses/${courseId}/chapters`, values);
       toast.success("Chapter Created");
+      form.reset({ title: "" });
       toggleCreating(); // Return to the initial state
       router.refresh(); //Refresh the route to show latest data
     } catch (error) {
@@ -140,6 +141,7 @@ export const ChaptersForm = ({ initialData, courseId }: ChaptersFormProps) => {
         >
           {!initialData.chapters.length && "No chapters"}
           <ChaptersList
+            key={initialData.chapters.map((chapter) => chapter.id).join(":")}
             onEdit={onEdit}
             onReorder={onReorder}
             items={initialData.chapters || []}

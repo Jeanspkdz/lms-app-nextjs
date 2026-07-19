@@ -1,12 +1,7 @@
-import Mux from "@mux/mux-node";
 import { db } from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
-
-const mux = new Mux({
-  tokenId: process.env.MUX_TOKEN_ID,
-  tokenSecret: process.env.MUX_TOKEN_SECRET,
-});
+import { deleteMuxAssetIfUnreferenced } from "@/lib/mux-assets";
 
 export async function PATCH(req:NextRequest, {params}: {params: Promise<{courseId : string}>}) {
   try {
@@ -68,18 +63,23 @@ export async function DELETE(req:NextRequest, {params} : {params : Promise<{cour
       return new NextResponse("Not Found" , {status: 404})
     }
 
-    //Clean up chapter's videos
-    course.chapters.forEach(async chapter => {
-      if(chapter.muxData?.assetId){
-        await mux.video.assets.delete(chapter.muxData?.assetId)
-      }
-    }) 
+    const muxAssetIds = [
+      ...new Set(
+        course.chapters.flatMap((chapter) =>
+          chapter.muxData?.assetId ? [chapter.muxData.assetId] : []
+        )
+      ),
+    ];
 
     const deletedCourse = await db.course.delete({
       where: {
         id: courseId,
       }
     })
+
+    await Promise.all(
+      muxAssetIds.map((assetId) => deleteMuxAssetIfUnreferenced(assetId))
+    );
 
     return NextResponse.json(deletedCourse)
 

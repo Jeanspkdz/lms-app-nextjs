@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {  Pencil, PlusCircle, VideoIcon } from "lucide-react";
 import { Chapter, MuxData,  } from "@prisma/client";
@@ -23,9 +23,48 @@ const formSchema = z.object({
 
 export const ChapterVideoForm = ({ initialData, courseId, chapterId }: ChapterVideoFormProps) => {
   const [isEditing, setIsEditing] = useState(false);
+  const [muxStatus, setMuxStatus] = useState<
+    "idle" | "preparing" | "ready" | "errored" | "missing"
+  >(initialData.muxData?.playbackId ? "preparing" : "idle");
 
   const toggleEdit = () => setIsEditing(!isEditing);
   const router = useRouter();
+
+  useEffect(() => {
+    if (!initialData.muxData?.playbackId) {
+      return;
+    }
+
+    let cancelled = false;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+
+    const checkMuxStatus = async () => {
+      try {
+        const response = await axios.get<{ status: typeof muxStatus }>(
+          `/api/courses/${courseId}/chapters/${chapterId}`
+        );
+
+        if (cancelled) return;
+
+        setMuxStatus(response.data.status);
+
+        if (response.data.status === "preparing") {
+          timeout = setTimeout(checkMuxStatus, 5000);
+        }
+      } catch {
+        if (!cancelled) {
+          timeout = setTimeout(checkMuxStatus, 5000);
+        }
+      }
+    };
+
+    checkMuxStatus();
+
+    return () => {
+      cancelled = true;
+      if (timeout) clearTimeout(timeout);
+    };
+  }, [chapterId, courseId, initialData.muxData?.playbackId]);
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
@@ -64,11 +103,23 @@ export const ChapterVideoForm = ({ initialData, courseId, chapterId }: ChapterVi
           <div className="flex items-center justify-center h-60 bg-slate-200 rounded-md">
             <VideoIcon className="h-10 w-10 text-slate-500" />
           </div>
-        ) : (
+        ) : initialData.muxData?.playbackId && muxStatus === "ready" ? (
           <div className="relative aspect-video mt-2">
             <MuxPlayer
-              playbackId={initialData.muxData?.playbackId || ""}
+              playbackId={initialData.muxData.playbackId}
             />
+          </div>
+        ) : muxStatus === "errored" || muxStatus === "missing" ? (
+          <div className="flex items-center justify-center h-60 bg-slate-200 rounded-md">
+            <p className="text-sm text-red-500">
+              Mux could not process this video. Upload it again.
+            </p>
+          </div>
+        ) : (
+          <div className="flex items-center justify-center h-60 bg-slate-200 rounded-md">
+            <p className="text-sm text-slate-500">
+              Mux is still processing this video
+            </p>
           </div>
         ))}
 

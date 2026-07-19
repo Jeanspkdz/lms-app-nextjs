@@ -13,9 +13,9 @@ export const FileUpload = ({onChange, endpoint}: FileUploadProps) => {
   return (
     <UploadDropzone
       endpoint={endpoint}
-      onClientUploadComplete={(res, ) => {
-        //Select the first image
-        onChange(res?.[0].url)
+      onClientUploadComplete={(res) => {
+        // Use UploadThing v7's app-specific file URL.
+        onChange(res?.[0].ufsUrl)
       }}
       onUploadError={(error) => {
         toast.error(error.message)

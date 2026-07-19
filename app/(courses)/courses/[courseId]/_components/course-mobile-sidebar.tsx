@@ -10,10 +10,15 @@ interface CourseMobileSidebar {
     })[];
   };
   progressCount: number;
+  creatorName: string;
 }
 
 
-export const CourseMobileSidebar = ({course, progressCount} : CourseMobileSidebar) => {
+export const CourseMobileSidebar = ({
+  course,
+  progressCount,
+  creatorName,
+}: CourseMobileSidebar) => {
   return (
     <div>
       <Sheet>
@@ -25,6 +30,7 @@ export const CourseMobileSidebar = ({course, progressCount} : CourseMobileSideba
           <CourseSidebar
             course={course}
             progressCount={progressCount}
+            creatorName={creatorName}
           />
         </SheetContent>
       </Sheet>

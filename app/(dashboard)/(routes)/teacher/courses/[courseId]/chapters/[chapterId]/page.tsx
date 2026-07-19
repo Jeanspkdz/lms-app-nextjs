@@ -27,6 +27,9 @@ export default async function ChapterIdPage({
     where: {
       id: chapterId,
       courseId: courseId,
+      course: {
+        userId,
+      },
     },
     include: {
       muxData: true,

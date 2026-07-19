@@ -35,10 +35,6 @@ export const ChaptersList = ({
 
   const id = useId()
   const [chapters, setChapters] = useState(items);
-  //Update when recieve new items prop
-  // if(chapters !== items){
-  //   setChapters(items)
-  // }
 
   const [activeItem, setActiveItem] = useState<Chapter | null>(null);
 
