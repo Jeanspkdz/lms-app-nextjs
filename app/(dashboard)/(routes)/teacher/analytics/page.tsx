@@ -10,17 +10,16 @@ export default async function AnalyticsPage() {
 
   const { data, totalRevenue, totalSales } = await getAnalytics(userId);
   console.log(data);
-  
 
   return (
     <div className="p-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <DataCard label="Total Sales" value={totalSales} />
+        <DataCard label="Ventas totales" value={totalSales} />
 
-        <DataCard label="Total Revenue" value={totalRevenue} shouldFormat  />
+        <DataCard label="Ingresos totales" value={totalRevenue} shouldFormat />
       </div>
 
-      <Chart data={data}/>
+      <Chart data={data} />
     </div>
   );
 }

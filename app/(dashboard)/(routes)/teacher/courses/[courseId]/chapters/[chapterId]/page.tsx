@@ -46,13 +46,13 @@ export default async function ChapterIdPage({
   const completedFields = requiredFields.filter(Boolean).length;
   const completionText = `${completedFields}/${totalFields}`;
 
-  const isComplete = requiredFields.every(Boolean)
+  const isComplete = requiredFields.every(Boolean);
 
   return (
     <>
       {!chapter.isPublished && (
         <Banner
-          label="This chapter is not published. It will not be visible in the course"
+          label="Este capítulo no está publicado. No será visible en el curso"
           variant={"warning"}
         />
       )}
@@ -65,15 +65,13 @@ export default async function ChapterIdPage({
               className="flex items-center text-sm hover:opacity-75 transition-opacity mb-6"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to the course
+              Volver al curso
             </Link>
 
             <div className="flex items-center justify-between w-full">
               <div className="flex flex-col gap-y-2">
-                <h1 className="text-2xl font-medium">Chapter Creation</h1>
-                <span className="text-sm text-slate-700">
-                  Complete all fields {completionText}
-                </span>
+                <h1 className="text-2xl font-medium">Creación del capítulo</h1>
+                <span className="text-sm text-slate-700">Completa todos los campos {completionText}</span>
               </div>
 
               <ChapterActions
@@ -91,14 +89,10 @@ export default async function ChapterIdPage({
             <div>
               <div className="flex items-center gap-x-2">
                 <IconBadge icon={LayoutDashboard} />
-                <h2 className="text-xl">Customize your Chapter</h2>
+                <h2 className="text-xl">Personaliza tu capítulo</h2>
               </div>
 
-              <ChapterTitleForm
-                chapterId={chapterId}
-                courseId={courseId}
-                initialData={chapter}
-              />
+              <ChapterTitleForm chapterId={chapterId} courseId={courseId} initialData={chapter} />
 
               <ChapterDescriptionForm
                 chapterId={chapterId}
@@ -110,28 +104,20 @@ export default async function ChapterIdPage({
             <div>
               <div className="flex items-center gap-x-2">
                 <IconBadge icon={Eye} />
-                <h2 className="text-xl">Access Settings</h2>
+                <h2 className="text-xl">Configuración de acceso</h2>
               </div>
 
-              <ChapterAccessForm
-                initialData={chapter}
-                courseId={courseId}
-                chapterId={chapterId}
-              />
+              <ChapterAccessForm initialData={chapter} courseId={courseId} chapterId={chapterId} />
             </div>
           </div>
 
           <div>
             <div className="flex items-center gap-x-2">
               <IconBadge icon={Video} />
-              <h2 className="text-xl">Add a Video</h2>
+              <h2 className="text-xl">Agrega un video</h2>
             </div>
 
-            <ChapterVideoForm
-              chapterId={chapterId}
-              courseId={courseId}
-              initialData={chapter}
-            />
+            <ChapterVideoForm chapterId={chapterId} courseId={courseId} initialData={chapter} />
           </div>
         </div>
       </div>

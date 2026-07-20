@@ -13,24 +13,18 @@ export default async function CourseChapterPage({
 }: {
   params: Promise<{ courseId: string; chapterId: string }>;
 }) {
+  await auth.protect();
   const { chapterId, courseId } = await params;
 
   const { userId } = await auth();
   if (!userId) redirect("/");
 
-  const {
-    chapter,
-    course,
-    muxData,
-    nextChapter,
-    purchase,
-    userProgress,
-    attachments,
-  } = await getChapter({
-    userId,
-    chapterId,
-    courseId,
-  });
+  const { chapter, course, muxData, nextChapter, purchase, userProgress, attachments } =
+    await getChapter({
+      userId,
+      chapterId,
+      courseId,
+    });
 
   if (!chapter || !course) {
     return redirect("/");
@@ -42,17 +36,11 @@ export default async function CourseChapterPage({
   return (
     <div>
       {userProgress?.isCompleted && (
-        <Banner
-          label="You already completed this chapter"
-          variant={"success"}
-        />
+        <Banner label="Ya completaste este capítulo" variant={"success"} />
       )}
 
       {isLocked && (
-        <Banner
-          label="You need to purchase this course to watch the chapter"
-          variant={"warning"}
-        />
+        <Banner label="Debes comprar este curso para ver el capítulo" variant={"warning"} />
       )}
 
       <div className="flex flex-col max-w-4xl mx-auto pb-20">
@@ -95,7 +83,12 @@ export default async function CourseChapterPage({
               <Separator />
               <div className="p-4">
                 {attachments.map((attachment) => (
-                  <a href={attachment.url} target="_blank" key={attachment.id} className="flex items-center p-3 w-full bg-sky-200 border text-sky-700 rounded-md hover:underline">
+                  <a
+                    href={attachment.url}
+                    target="_blank"
+                    key={attachment.id}
+                    className="flex items-center p-3 w-full bg-sky-200 border text-sky-700 rounded-md hover:underline"
+                  >
                     <p className="line-clamp-1">{attachment.name}</p>
                   </a>
                 ))}

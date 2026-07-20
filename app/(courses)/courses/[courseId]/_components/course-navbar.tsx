@@ -12,11 +12,7 @@ interface CourseNavbarProps {
   creatorName: string;
 }
 
-export const CourseNavbar = ({
-  course,
-  progressCount,
-  creatorName,
-}: CourseNavbarProps) => {
+export const CourseNavbar = ({ course, progressCount, creatorName }: CourseNavbarProps) => {
   return (
     <div className="p-4 border-b h-full flex items-center shadow-xs">
       <CourseMobileSidebar
@@ -24,7 +20,7 @@ export const CourseNavbar = ({
         progressCount={progressCount}
         creatorName={creatorName}
       />
-      <NavbarRoutes/>
+      <NavbarRoutes />
     </div>
   );
 };

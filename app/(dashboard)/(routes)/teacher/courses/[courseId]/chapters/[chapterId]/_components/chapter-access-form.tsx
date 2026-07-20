@@ -35,11 +35,7 @@ const formSchema = z.object({
   isFree: z.boolean().default(false),
 });
 
-export const ChapterAccessForm = ({
-  initialData,
-  courseId,
-  chapterId,
-}: ChapterAccessFormProps) => {
+export const ChapterAccessForm = ({ initialData, courseId, chapterId }: ChapterAccessFormProps) => {
   const [isEditing, setIsEditing] = useState(false);
 
   const toggleEdit = () => setIsEditing(!isEditing);
@@ -57,68 +53,55 @@ export const ChapterAccessForm = ({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       console.log(values);
-      
-      await axios.patch(
-        `/api/courses/${courseId}/chapters/${chapterId}`,
-        values
-      );
-      toast.success("Chapter Updated");
+
+      await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}`, values);
+      toast.success("Capítulo actualizado");
       toggleEdit(); // Return to the initial state
       router.refresh(); //Refresh the route to show latest data
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error("Algo salió mal");
     }
   };
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Chapter Access
+        Acceso al capítulo
         <Button variant={"ghost"} onClick={toggleEdit}>
           {isEditing ? (
-            <>Cancel</>
+            <>Cancelar</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Edit Access
+              Editar acceso
             </>
           )}
         </Button>
       </div>
 
       {!isEditing && (
-        <p
-          className={cn(
-            "text-sm mt-2",
-            !initialData.isFree && "text-slate-500 italic"
-          )}
-        >
-          {initialData.isFree ? "This Chapter is Free for preview" : "This chapter is not free"}
+        <p className={cn("text-sm mt-2", !initialData.isFree && "text-slate-500 italic")}>
+          {initialData.isFree
+            ? "Este capítulo tiene vista previa gratuita"
+            : "Este capítulo no es gratuito"}
         </p>
       )}
 
       {isEditing && (
         <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="space-y-4 mt-4"
-          >
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 mt-4">
             <FormField
               control={form.control}
               name="isFree"
               render={({ field }) => (
                 <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
                   <FormControl>
-                    <Checkbox
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
+                    <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                   </FormControl>
 
                   <div className="space-y-1 leading-none">
                     <FormDescription>
-                      Check this box if you want to make this chapter free for
-                      perview{" "}
+                      Marca esta casilla si quieres ofrecer una vista previa gratuita del capítulo
                     </FormDescription>
                   </div>
                 </FormItem>
@@ -127,7 +110,7 @@ export const ChapterAccessForm = ({
 
             <div className="flex items-center gap-x-2">
               <Button disabled={!isValid || isSubmitting} type="submit">
-                Save
+                Guardar
               </Button>
             </div>
           </form>

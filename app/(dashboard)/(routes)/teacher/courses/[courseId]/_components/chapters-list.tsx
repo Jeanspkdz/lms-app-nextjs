@@ -1,11 +1,7 @@
 "use client";
 
 import { Chapter } from "@prisma/client";
-import {
-  SortableContext,
-  arrayMove,
-  verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
+import { SortableContext, arrayMove, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import {
   DndContext,
   DragEndEvent,
@@ -27,21 +23,13 @@ interface ChapterListProps {
   onEdit: (id: string) => void;
 }
 
-export const ChaptersList = ({
-  items,
-  onEdit,
-  onReorder,
-}: ChapterListProps) => {
-
-  const id = useId()
+export const ChaptersList = ({ items, onEdit, onReorder }: ChapterListProps) => {
+  const id = useId();
   const [chapters, setChapters] = useState(items);
 
   const [activeItem, setActiveItem] = useState<Chapter | null>(null);
 
-  const usersId = useMemo(
-    () => chapters.map((chapter) => chapter.id),
-    [chapters]
-  );
+  const usersId = useMemo(() => chapters.map((chapter) => chapter.id), [chapters]);
 
   const handleDragEnd = async (e: DragEndEvent) => {
     setActiveItem(null);
@@ -52,23 +40,21 @@ export const ChaptersList = ({
     if (active.id === over.id) return;
 
     //Find index of both active and over chapters
-    const activeIndex = chapters.findIndex(
-      (chapter) => chapter.id === active.id
-    );
+    const activeIndex = chapters.findIndex((chapter) => chapter.id === active.id);
 
     const overIndex = chapters.findIndex((chapter) => chapter.id === over.id);
 
     //Swap in the DOM
     const reorderedChapters = arrayMove(chapters, activeIndex, overIndex);
-    
+
     //Call to API
-      onReorder(
-        reorderedChapters.map((chapter, index) => ({
-          id: chapter.id,
-          position: index + 1,
-        }))
-      );
-      setChapters(reorderedChapters);
+    onReorder(
+      reorderedChapters.map((chapter, index) => ({
+        id: chapter.id,
+        position: index + 1,
+      })),
+    );
+    setChapters(reorderedChapters);
   };
 
   const handleDragStart = (e: DragStartEvent) => {
@@ -82,7 +68,7 @@ export const ChaptersList = ({
       activationConstraint: {
         distance: 5,
       },
-    })
+    }),
   );
 
   return (
@@ -101,12 +87,13 @@ export const ChaptersList = ({
         </div>
       </SortableContext>
 
-      {activeItem && createPortal(
-        <DragOverlay>
-          {activeItem && <ChaptersItem chapter={activeItem} onEdit={onEdit} />}
-        </DragOverlay>,
-        document.body
-      )}
+      {activeItem &&
+        createPortal(
+          <DragOverlay>
+            {activeItem && <ChaptersItem chapter={activeItem} onEdit={onEdit} />}
+          </DragOverlay>,
+          document.body,
+        )}
     </DndContext>
   );
 };

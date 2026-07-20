@@ -5,13 +5,7 @@ import axios from "axios";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-} from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { Loader2, PlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
@@ -49,51 +43,51 @@ export const ChaptersForm = ({ initialData, courseId }: ChaptersFormProps) => {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.post(`/api/courses/${courseId}/chapters`, values);
-      toast.success("Chapter Created");
+      toast.success("Capítulo creado");
       form.reset({ title: "" });
       toggleCreating(); // Return to the initial state
       router.refresh(); //Refresh the route to show latest data
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error("Ocurrió un error");
     }
   };
 
   const onReorder = async (reorderedData: { id: string; position: number }[]) => {
     try {
-      setIsUpdating(true)
+      setIsUpdating(true);
       await axios.put(`/api/courses/${courseId}/chapters/reorder`, {
         reorderedData,
-      })
-      toast.success("Chapters Reordered")
-      router.refresh()
+      });
+      toast.success("Capítulos reordenados");
+      router.refresh();
     } catch (error) {
-      toast.error("Something went wrong")
-    }finally{
-      setIsUpdating(false)
+      toast.error("Ocurrió un error");
+    } finally {
+      setIsUpdating(false);
     }
-  }
+  };
 
   const onEdit = async (id: string) => {
-    router.push(`/teacher/courses/${courseId}/chapters/${id}`)
-  }
+    router.push(`/teacher/courses/${courseId}/chapters/${id}`);
+  };
 
   return (
     <div className="relative mt-6 border bg-slate-100 rounded-md p-4">
       {isUpdating && (
         <div className="absolute inset-0 bg-slate-500/20 rounded-md grid place-content-center w-full h-full">
-          <Loader2 className="animate-spin h-6 w-6 text-sky-700"/>
+          <Loader2 className="animate-spin h-6 w-6 text-sky-700" />
         </div>
       )}
 
       <div className="font-medium flex items-center justify-between">
-        Course Chapters
+        Capítulos del curso
         <Button variant={"ghost"} onClick={toggleCreating}>
           {isCreating ? (
-            <>Cancel</>
+            <>Cancelar</>
           ) : (
             <>
               <PlusCircle className="h-4 w-4 mr-2" />
-              Add a chapter
+              Agregar un capítulo
             </>
           )}
         </Button>
@@ -101,10 +95,7 @@ export const ChaptersForm = ({ initialData, courseId }: ChaptersFormProps) => {
 
       {isCreating && (
         <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="space-y-4 mt-4"
-          >
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 mt-4">
             <FormField
               control={form.control}
               name="title"
@@ -113,7 +104,7 @@ export const ChaptersForm = ({ initialData, courseId }: ChaptersFormProps) => {
                   <FormControl>
                     <Input
                       disabled={isSubmitting}
-                      placeholder="e.g 'Introduction to the course'"
+                      placeholder="Ej.: Introducción al curso"
                       {...field}
                     />
                   </FormControl>
@@ -125,7 +116,7 @@ export const ChaptersForm = ({ initialData, courseId }: ChaptersFormProps) => {
 
             <div className="flex items-center gap-x-2">
               <Button disabled={!isValid || isSubmitting} type="submit">
-                Create
+                Crear
               </Button>
             </div>
           </form>
@@ -134,12 +125,9 @@ export const ChaptersForm = ({ initialData, courseId }: ChaptersFormProps) => {
 
       {!isCreating && (
         <div
-          className={cn(
-            "text-sm mt-2",
-            !initialData.chapters.length && "text-slate-500 italic"
-          )}
+          className={cn("text-sm mt-2", !initialData.chapters.length && "text-slate-500 italic")}
         >
-          {!initialData.chapters.length && "No chapters"}
+          {!initialData.chapters.length && "No hay capítulos"}
           <ChaptersList
             key={initialData.chapters.map((chapter) => chapter.id).join(":")}
             onEdit={onEdit}
@@ -151,7 +139,7 @@ export const ChaptersForm = ({ initialData, courseId }: ChaptersFormProps) => {
 
       {!isCreating && (
         <p className="text-xs text-muted-foreground mt-4">
-          Drag and Drop to reorder the chapters
+          Arrastra y suelta para reordenar los capítulos
         </p>
       )}
     </div>

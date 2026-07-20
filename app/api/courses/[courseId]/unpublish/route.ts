@@ -4,20 +4,21 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: Promise<{ courseId: string }> }
+  { params }: { params: Promise<{ courseId: string }> },
 ) {
+  await auth.protect();
   try {
     const { courseId } = await params;
 
-    const {userId}  = await auth();
+    const { userId } = await auth();
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
-    
+
     const ownCourse = await db.course.findUnique({
       where: {
         id: courseId,
         userId,
-      }
-    })
+      },
+    });
     if (!ownCourse) return new NextResponse("Unauthorized", { status: 401 });
 
     //Update course

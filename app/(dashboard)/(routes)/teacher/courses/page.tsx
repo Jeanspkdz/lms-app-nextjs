@@ -13,10 +13,9 @@ export default async function CoursesPage() {
       userId,
     },
     orderBy: {
-      createdAt: "desc"
-    }
+      createdAt: "desc",
+    },
   });
-
 
   return (
     <div className="p-6">

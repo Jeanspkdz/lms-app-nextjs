@@ -10,7 +10,7 @@ export const MobileSidebar = () => {
       </SheetTrigger>
 
       <SheetContent side={"left"} className="p-0 bg-white">
-        <Sidebar/>
+        <Sidebar />
       </SheetContent>
     </Sheet>
   );

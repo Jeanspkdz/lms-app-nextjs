@@ -4,8 +4,9 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: Promise<{ courseId: string; chapterId: string }> }
+  { params }: { params: Promise<{ courseId: string; chapterId: string }> },
 ) {
+  await auth.protect();
   try {
     const { chapterId, courseId } = await params;
 

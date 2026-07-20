@@ -17,11 +17,7 @@ const sizeByVariant = {
   sm: "text-xs",
 };
 
-export const CourseProgress = ({
-  variant,
-  size,
-  value,
-}: CourseProgressProps) => {
+export const CourseProgress = ({ variant, size, value }: CourseProgressProps) => {
   return (
     <div>
       <Progress className="h-2" value={value} variant={variant} />
@@ -30,7 +26,7 @@ export const CourseProgress = ({
         className={cn(
           "font-medium mt-2 text-sky-700",
           colorByVariant[variant || "default"],
-          sizeByVariant[size || "default"]
+          sizeByVariant[size || "default"],
         )}
       >
         {Math.round(value)}% Complete

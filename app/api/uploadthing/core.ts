@@ -9,21 +9,21 @@ const handleAuth = async () => {
 
   if (!userId) throw new Error("Unauthorized");
 
-  return {userId};//as an object
+  return { userId }; //as an object
 };
 
 // FileRouter for your app, can contain multiple FileRoutes
 export const ourFileRouter = {
-  courseImage: f({ image: { maxFileSize: "4MB", maxFileCount: 1} })
+  courseImage: f({ image: { maxFileSize: "4MB", maxFileCount: 1 } })
     .middleware(() => handleAuth())
     .onUploadComplete(() => {}),
-  
-  courseAttachment: f(["text", "image", "video" , "audio", "pdf"])
-  .middleware(() => handleAuth())
-  .onUploadComplete(() => {}),
-  chapterVideo : f({video: {maxFileCount: 1, maxFileSize: "512MB"}})
-  .middleware(() => handleAuth())
-  .onUploadComplete(() => {})
+
+  courseAttachment: f(["text", "image", "video", "audio", "pdf"])
+    .middleware(() => handleAuth())
+    .onUploadComplete(() => {}),
+  chapterVideo: f({ video: { maxFileCount: 1, maxFileSize: "512MB" } })
+    .middleware(() => handleAuth())
+    .onUploadComplete(() => {}),
 } satisfies FileRouter;
 
 export type OurFileRouter = typeof ourFileRouter;

@@ -2,17 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import {  Pencil, PlusCircle, VideoIcon } from "lucide-react";
-import { Chapter, MuxData,  } from "@prisma/client";
+import { Pencil, PlusCircle, VideoIcon } from "lucide-react";
+import { Chapter, MuxData } from "@prisma/client";
 import { toast } from "sonner";
 import axios from "axios";
 import { z } from "zod";
-import MuxPlayer from "@mux/mux-player-react"
+import MuxPlayer from "@mux/mux-player-react";
 import { Button } from "@/components/ui/button";
 import { FileUpload } from "@/components/file-upload";
 
 interface ChapterVideoFormProps {
-  initialData: Chapter & {muxData?: MuxData | null};
+  initialData: Chapter & { muxData?: MuxData | null };
   courseId: string;
   chapterId: string;
 }
@@ -41,7 +41,7 @@ export const ChapterVideoForm = ({ initialData, courseId, chapterId }: ChapterVi
     const checkMuxStatus = async () => {
       try {
         const response = await axios.get<{ status: typeof muxStatus }>(
-          `/api/courses/${courseId}/chapters/${chapterId}`
+          `/api/courses/${courseId}/chapters/${chapterId}`,
         );
 
         if (cancelled) return;
@@ -69,30 +69,30 @@ export const ChapterVideoForm = ({ initialData, courseId, chapterId }: ChapterVi
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}`, values);
-      toast.success("Course Updated");
+      toast.success("Capítulo actualizado");
       toggleEdit(); // Return to the initial state
       router.refresh(); //Refresh the route to show latest data
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error("Algo salió mal");
     }
   };
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Chapter Video
+        Video del capítulo
         <Button variant={"ghost"} onClick={toggleEdit}>
           {isEditing ? (
-            <>Cancel</>
+            <>Cancelar</>
           ) : !initialData.videoUrl ? (
             <>
               <PlusCircle className="h-4 w-4 mr-2" />
-              {"Add a Video"}
+              {"Agregar video"}
             </>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              {"Edit Video"}
+              {"Editar video"}
             </>
           )}
         </Button>
@@ -105,21 +105,17 @@ export const ChapterVideoForm = ({ initialData, courseId, chapterId }: ChapterVi
           </div>
         ) : initialData.muxData?.playbackId && muxStatus === "ready" ? (
           <div className="relative aspect-video mt-2">
-            <MuxPlayer
-              playbackId={initialData.muxData.playbackId}
-            />
+            <MuxPlayer playbackId={initialData.muxData.playbackId} />
           </div>
         ) : muxStatus === "errored" || muxStatus === "missing" ? (
           <div className="flex items-center justify-center h-60 bg-slate-200 rounded-md">
             <p className="text-sm text-red-500">
-              Mux could not process this video. Upload it again.
+              Mux no pudo procesar este video. Vuelve a subirlo.
             </p>
           </div>
         ) : (
           <div className="flex items-center justify-center h-60 bg-slate-200 rounded-md">
-            <p className="text-sm text-slate-500">
-              Mux is still processing this video
-            </p>
+            <p className="text-sm text-slate-500">Mux todavía está procesando este video</p>
           </div>
         ))}
 
@@ -134,19 +130,16 @@ export const ChapterVideoForm = ({ initialData, courseId, chapterId }: ChapterVi
             }}
           />
 
-          <div className="text-xs text-muted-foreground mt-4">
-            Upload this chapter&apos;s video
-          </div>
+          <div className="text-xs text-muted-foreground mt-4">Sube el video de este capítulo</div>
         </div>
       )}
 
       {initialData.videoUrl && !isEditing && (
         <div className="text-xs text-muted-foreground mt-2">
-          Videos can take a few minutes to process. Refresh the page if videos does not appear
+          Los videos pueden tardar unos minutos en procesarse. Actualiza la página si el video no
+          aparece.
         </div>
       )}
-
-
     </div>
   );
 };

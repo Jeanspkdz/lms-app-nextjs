@@ -13,7 +13,7 @@ interface CoursesListProps {
 
 export const CoursesList = ({ items }: CoursesListProps) => {
   return (
-    <div >
+    <div>
       {items.length > 0 ? (
         <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {items.map((item) => (
@@ -30,9 +30,7 @@ export const CoursesList = ({ items }: CoursesListProps) => {
           ))}
         </div>
       ) : (
-        <p className="text-center text-sm text-muted-foreground mt-10">
-          No Courses Found
-        </p>
+        <p className="text-center text-sm text-muted-foreground mt-10">No se encontraron cursos</p>
       )}
     </div>
   );

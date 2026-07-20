@@ -36,12 +36,9 @@ export const VideoPlayer = ({
   const onChapterEnd = async () => {
     try {
       if (completeOnEnd) {
-        await axios.put(
-          `/api/courses/${courseId}/chapters/${chapterId}/progress`,
-          {
-            isCompleted: true,
-          }
-        );
+        await axios.put(`/api/courses/${courseId}/chapters/${chapterId}/progress`, {
+          isCompleted: true,
+        });
 
         if (nextChapterId) {
           router.push(`/courses/${courseId}/chapters/${nextChapterId}`);
@@ -51,11 +48,11 @@ export const VideoPlayer = ({
           confetti.onOpen();
         }
 
-        toast.success("Progress Updated");
+        toast.success("Progreso actualizado");
         router.refresh();
       }
     } catch (error) {
-      toast.error("Something Went Wrong");
+      toast.error("Algo salió mal");
     }
   };
 
@@ -69,7 +66,7 @@ export const VideoPlayer = ({
       {isLocked && (
         <div className="absolute inset-0 flex items-center justify-center bg-slate-800 flex-col gap-y-2 text-secondary">
           <Lock className="h-8 w-8" />
-          <p className="text-sm">This Chapter is locked</p>
+          <p className="text-sm">Este capítulo está bloqueado</p>
         </div>
       )}
       {!isLocked && (

@@ -8,8 +8,9 @@ import { ToasterProvider } from "@/providers/toaster-provider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "LMS - APP",
-  description: "Experience seamless online learning with our LMS-APP, designed to enhance educational engagement and streamline course management.",
+  title: "Learnova",
+  description:
+    "Aprende en línea, descubre nuevos cursos y gestiona fácilmente tu progreso.",
 };
 
 export default function RootLayout({
@@ -19,11 +20,11 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider afterSignOutUrl="/">
-      <html lang="en">
+      <html lang="es">
         <body className={`${inter.className} overflow-x-hidden`}>
           {children}
-          <ConfettiProvider/>
-          <ToasterProvider/>
+          <ConfettiProvider />
+          <ToasterProvider />
         </body>
       </html>
     </ClerkProvider>

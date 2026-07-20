@@ -15,29 +15,23 @@ interface CoursesActionsProps {
   isPublished: boolean;
 }
 
-export const CoursesActions = ({
-  disabled,
-  courseId,
-  isPublished,
-}: CoursesActionsProps) => {
+export const CoursesActions = ({ disabled, courseId, isPublished }: CoursesActionsProps) => {
   const [isLoading, setIsLoading] = useState(false);
-  const confetti = useConfettiStore()
+  const confetti = useConfettiStore();
   const router = useRouter();
 
   const onChangeChapterState = async (isPublished: boolean) => {
     try {
       setIsLoading(true);
 
-      await axios.patch(
-        `/api/courses/${courseId}/${isPublished ? "unpublish" : "publish"}`
-      );
-      toast.success(`Chapter ${isPublished ? "Unpublished" : "Published"}`);
+      await axios.patch(`/api/courses/${courseId}/${isPublished ? "unpublish" : "publish"}`);
+      toast.success(`Curso ${isPublished ? "despublicado" : "publicado"}`);
 
-      if(!isPublished) confetti.onOpen()
+      if (!isPublished) confetti.onOpen();
 
       router.refresh();
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error("Algo salió mal");
     } finally {
       setIsLoading(false);
     }
@@ -49,11 +43,11 @@ export const CoursesActions = ({
 
       await axios.delete(`/api/courses/${courseId}`);
 
-      toast.success("Chapter Deleted");
+      toast.success("Curso eliminado");
       router.push(`/teacher/courses`);
       router.refresh();
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error("Algo salió mal");
     } finally {
       setIsLoading(false);
     }
@@ -67,7 +61,7 @@ export const CoursesActions = ({
         variant={"outline"}
         size={"sm"}
       >
-        {isPublished ? "Unpublish" : "Publish"}
+        {isPublished ? "Despublicar" : "Publicar"}
       </Button>
 
       <ConfirmModal onConfirm={onDelete}>

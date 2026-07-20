@@ -8,10 +8,7 @@ const mux = new Mux({
 });
 
 const isMuxNotFoundError = (error: unknown) =>
-  typeof error === "object" &&
-  error !== null &&
-  "status" in error &&
-  error.status === 404;
+  typeof error === "object" && error !== null && "status" in error && error.status === 404;
 
 export async function deleteMuxAssetIfUnreferenced(assetId: string) {
   const referenceCount = await db.muxData.count({

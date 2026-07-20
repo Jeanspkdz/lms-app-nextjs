@@ -7,19 +7,18 @@ import { redirect } from "next/navigation";
 import { CoursesList } from "@/components/courses-list";
 import { Suspense } from "react";
 
-
 interface SearchPageProps {
   searchParams: Promise<{
-    title?: string,
-    categoryId?: string
-  }>
+    title?: string;
+    categoryId?: string;
+  }>;
 }
 
-export default async function SearchPage({searchParams}: SearchPageProps) {
-  const {userId} = await auth()
-  const resolvedSearchParams = await searchParams
-  if(!userId){
-    redirect("/")
+export default async function SearchPage({ searchParams }: SearchPageProps) {
+  const { userId } = await auth.protect();
+  const resolvedSearchParams = await searchParams;
+  if (!userId) {
+    redirect("/");
   }
 
   const categories = await db.category.findMany({
@@ -30,14 +29,14 @@ export default async function SearchPage({searchParams}: SearchPageProps) {
 
   const courses = await getCourses({
     userId,
-    ...resolvedSearchParams
-  })
+    ...resolvedSearchParams,
+  });
 
   return (
     <div className="p-6">
       <div className="md:hidden block mb-6">
         <Suspense fallback={null}>
-          <SearchInput/>
+          <SearchInput />
         </Suspense>
       </div>
 
@@ -46,7 +45,7 @@ export default async function SearchPage({searchParams}: SearchPageProps) {
           <Categories items={categories} />
         </Suspense>
 
-        <CoursesList items={courses!}/>
+        <CoursesList items={courses!} />
       </div>
     </div>
   );

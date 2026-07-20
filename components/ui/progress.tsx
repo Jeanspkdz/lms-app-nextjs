@@ -18,10 +18,8 @@ const progressVariants = cva("h-full w-full flex-1 bg-primary transition-all", {
   },
 });
 
-
 export interface ProgressProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof progressVariants> {}
+  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof progressVariants> {}
 
 // merges the custom properties from `ProgressProps`
 // with the standard properties of the `ProgressPrimitive.Root`
@@ -34,10 +32,7 @@ const Progress = React.forwardRef<
 >(({ className, value, variant, ...props }, ref) => (
   <ProgressPrimitive.Root
     ref={ref}
-    className={cn(
-      "relative h-4 w-full overflow-hidden rounded-full bg-secondary",
-      className
-    )}
+    className={cn("relative h-4 w-full overflow-hidden rounded-full bg-secondary", className)}
     {...props}
   >
     <ProgressPrimitive.Indicator

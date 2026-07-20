@@ -14,7 +14,7 @@ export default async function LayoutCourseChapters({
   params: Promise<{ courseId: string }>;
 }) {
   // Validation
-  const { userId } = await auth();
+  const { userId } = await auth.protect();
   const { courseId } = await params;
   if (!userId) redirect("/");
 
@@ -58,20 +58,12 @@ export default async function LayoutCourseChapters({
   return (
     <div className="h-full flex">
       <div className="basis-80 hidden md:flex md:flex-col border-r-2">
-        <CourseSidebar
-          course={course}
-          progressCount={progressCount}
-          creatorName={creatorName}
-        />
+        <CourseSidebar course={course} progressCount={progressCount} creatorName={creatorName} />
       </div>
 
       <main className="grow">
         <div className="h-[80px] w-full z-50">
-          <CourseNavbar
-            course={course}
-            progressCount={progressCount}
-            creatorName={creatorName}
-          />
+          <CourseNavbar course={course} progressCount={progressCount} creatorName={creatorName} />
         </div>
 
         <div>{children}</div>

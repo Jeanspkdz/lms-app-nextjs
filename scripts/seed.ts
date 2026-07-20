@@ -2,11 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { PrismaClient } from "@prisma/client";
 
-import {
-  DEMO_COURSES,
-  DEMO_MANIFEST_PATH,
-  type DemoAssetManifest,
-} from "./demo-content";
+import { DEMO_COURSES, DEMO_MANIFEST_PATH, type DemoAssetManifest } from "./demo-content";
 import { loadDemoEnv } from "./demo-env";
 
 loadDemoEnv();
@@ -23,19 +19,14 @@ const requiredEnv = (name: string) => {
 
 async function loadManifest() {
   const manifestPath = path.resolve(DEMO_MANIFEST_PATH);
-  return JSON.parse(
-    await readFile(manifestPath, "utf8")
-  ) as DemoAssetManifest;
+  return JSON.parse(await readFile(manifestPath, "utf8")) as DemoAssetManifest;
 }
 
 async function main() {
   const teacherId = requiredEnv("DEMO_TEACHER_ID");
   const manifest = await loadManifest();
 
-  if (
-    Object.keys(manifest.mux).length !== DEMO_COURSES.length ||
-    manifest.version !== 1
-  ) {
+  if (Object.keys(manifest.mux).length !== DEMO_COURSES.length || manifest.version !== 1) {
     throw new Error("Demo assets are incomplete. Run pnpm demo:provision first.");
   }
 
@@ -77,14 +68,14 @@ async function main() {
         })
       : await db.course.create({
           data: {
-        userId: teacherId,
-        title: courseDefinition.title,
-        description: courseDefinition.description,
-        imageUrl: manifest.files[courseDefinition.coverFile].url,
-        price: courseDefinition.price,
-        isPublished: true,
-        categoryId: category.id,
-      },
+            userId: teacherId,
+            title: courseDefinition.title,
+            description: courseDefinition.description,
+            imageUrl: manifest.files[courseDefinition.coverFile].url,
+            price: courseDefinition.price,
+            isPublished: true,
+            categoryId: category.id,
+          },
         });
 
     const existingChapters = await db.chapter.findMany({
@@ -94,9 +85,7 @@ async function main() {
     const retainedChapterIds: string[] = [];
 
     for (const [index, chapterDefinition] of courseDefinition.chapters.entries()) {
-      const existingChapter = existingChapters.find(
-        (chapter) => chapter.position === index + 1
-      );
+      const existingChapter = existingChapters.find((chapter) => chapter.position === index + 1);
       const chapter = existingChapter
         ? await db.chapter.update({
             where: { id: existingChapter.id },
@@ -180,7 +169,7 @@ async function main() {
   }
 
   console.log(
-    `Finished. Seeded ${DEMO_COURSES.length} courses and ${DEMO_COURSES.length * 3} chapters.`
+    `Finished. Seeded ${DEMO_COURSES.length} courses and ${DEMO_COURSES.length * 3} chapters.`,
   );
 }
 

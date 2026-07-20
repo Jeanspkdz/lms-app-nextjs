@@ -15,9 +15,7 @@ export const DataCard = ({ value, label, shouldFormat }: DataCardProps) => {
       </CardHeader>
 
       <CardContent>
-        <div className="text-2xl font-bold">
-          {shouldFormat ? formatPrice(value) : value }
-        </div>
+        <div className="text-2xl font-bold">{shouldFormat ? formatPrice(value) : value}</div>
       </CardContent>
     </Card>
   );

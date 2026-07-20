@@ -15,11 +15,7 @@ interface CourseSidebarProps {
   creatorName: string;
 }
 
-export const CourseSidebar = async ({
-  course,
-  progressCount,
-  creatorName,
-}: CourseSidebarProps) => {
+export const CourseSidebar = async ({ course, progressCount, creatorName }: CourseSidebarProps) => {
   const { userId } = await auth();
   if (!userId) redirect("/");
 
@@ -44,22 +40,19 @@ export const CourseSidebar = async ({
         {/* //Todo Check purchase and add progrees acordingly */}
         {purchase && (
           <div className="mt-10">
-              <CourseProgress
-                variant="success"
-                value={progressCount}
-              />
+            <CourseProgress variant="success" value={progressCount} />
           </div>
         )}
       </div>
 
       <div className="flex flex-col w-full">
-        {course.chapters.map(chapter => (
+        {course.chapters.map((chapter) => (
           <CourseSidebarItem
             key={chapter.id}
             id={chapter.id}
             label={chapter.title}
             isCompleted={!!chapter.userProgress?.[0]?.isCompleted}
-            isLocked={!chapter.isFree && !purchase }
+            isLocked={!chapter.isFree && !purchase}
             courseId={course.id}
           />
         ))}

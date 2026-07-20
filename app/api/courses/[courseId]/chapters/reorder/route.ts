@@ -3,10 +3,8 @@ import { auth } from "@clerk/nextjs/server";
 import { Chapter } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 
-export async function PUT(
-  req: NextRequest,
-  { params }: { params: Promise<{ courseId: string }> }
-) {
+export async function PUT(req: NextRequest, { params }: { params: Promise<{ courseId: string }> }) {
+  await auth.protect();
   try {
     const { userId } = await auth();
     const { courseId } = await params;
@@ -14,10 +12,8 @@ export async function PUT(
     console.log(userId);
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
 
-    
-    const {
-      reorderedData,
-    }: { reorderedData: { id: string; position: number }[] } = await req.json();
+    const { reorderedData }: { reorderedData: { id: string; position: number }[] } =
+      await req.json();
 
     const ownerCourse = await db.course.findUnique({
       where: {

@@ -4,14 +4,14 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "utfs.io"
+        hostname: "utfs.io",
       },
       {
         protocol: "https",
-        hostname: "**.ufs.sh"
-      }
-    ]
-  }
+        hostname: "**.ufs.sh",
+      },
+    ],
+  },
 };
 
 export default nextConfig;

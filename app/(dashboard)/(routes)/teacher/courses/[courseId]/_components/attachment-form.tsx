@@ -24,10 +24,7 @@ const formSchema = z.object({
   url: z.string().min(1),
 });
 
-export const AttachmentForm = ({
-  initialData,
-  courseId,
-}: AttachmentFormProps) => {
+export const AttachmentForm = ({ initialData, courseId }: AttachmentFormProps) => {
   const [isEditing, setIsEditing] = useState(false);
 
   const toggleEdit = () => setIsEditing(!isEditing);
@@ -36,25 +33,25 @@ export const AttachmentForm = ({
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.post(`/api/courses/${courseId}/attachments`, values);
-      toast.success("Course Updated");
+      toast.success("Curso actualizado");
       toggleEdit(); // Return to the initial state
       router.refresh(); //Refresh the route to show latest data
     } catch (error) {
-      toast.error("Something went wrong");
+      toast.error("Ocurrió un error");
     }
   };
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Course Attachments
+        Archivos adjuntos del curso
         <Button variant={"ghost"} onClick={toggleEdit}>
           {isEditing ? (
-            <>Cancel</>
+            <>Cancelar</>
           ) : (
             <>
               <PlusCircle className="h-4 w-4 mr-2" />
-              {"Add a file"}
+              {"Agregar un archivo"}
             </>
           )}
         </Button>
@@ -63,13 +60,11 @@ export const AttachmentForm = ({
       {!isEditing && (
         <>
           {initialData.attachments.length === 0 ? (
-            <p className="text-slate-500 text-sm italic mt-2">
-              No attachments yet
-            </p>
+            <p className="text-slate-500 text-sm italic mt-2">Aún no hay archivos adjuntos</p>
           ) : (
             <div className="space-y-2">
               {initialData.attachments.map((attachment) => (
-                <AttachmentItem attachment={attachment} courseId={courseId} key={attachment.id}/>
+                <AttachmentItem attachment={attachment} courseId={courseId} key={attachment.id} />
               ))}
             </div>
           )}
@@ -88,7 +83,7 @@ export const AttachmentForm = ({
           />
 
           <div className="text-xs text-muted-foreground mt-4">
-            Add anything your students might need to compelte the course.
+            Agrega cualquier archivo que tus estudiantes puedan necesitar para completar el curso.
           </div>
         </div>
       )}

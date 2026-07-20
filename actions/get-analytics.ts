@@ -6,18 +6,16 @@ type PurchaseWithCourse = Purchase & {
 };
 
 const getRevenueByCourses = (purchases: PurchaseWithCourse[]) => {
-  const groupedCourses: {[courseTitle: string] : number} = {}
+  const groupedCourses: { [courseTitle: string]: number } = {};
 
-  for(let purchase of purchases){
-    let courseTitle = purchase.course.title
+  for (let purchase of purchases) {
+    let courseTitle = purchase.course.title;
     console.log(purchase.course.price);
-    
 
-    if(!groupedCourses[courseTitle]) {
-      groupedCourses[courseTitle] = 0
-    } 
-    groupedCourses[courseTitle] += purchase.course.price!
-    
+    if (!groupedCourses[courseTitle]) {
+      groupedCourses[courseTitle] = 0;
+    }
+    groupedCourses[courseTitle] += purchase.course.price!;
   }
 
   return groupedCourses;
@@ -37,24 +35,22 @@ export const getAnalytics = async (userId: string) => {
     });
 
     const coursesTotalRevenues = getRevenueByCourses(purchases);
-    
 
     const data = Object.entries(coursesTotalRevenues).map(([courseTitle, total]) => ({
       name: courseTitle,
       total: total,
     }));
 
-    const totalRevenue = data.reduce((accumulated, current) => current.total! + accumulated, 0)
-    const totalSales = purchases.length
+    const totalRevenue = data.reduce((accumulated, current) => current.total! + accumulated, 0);
+    const totalSales = purchases.length;
 
     return {
       data,
       totalRevenue,
       totalSales,
-    }
-
+    };
   } catch (error) {
-    console.log("[GET_ANALYTICS]" ,error);
+    console.log("[GET_ANALYTICS]", error);
     return {
       data: [],
       totalRevenue: 0,

@@ -13,19 +13,14 @@ interface CategoryItemProps {
   icon: IconType;
 }
 
-export const CategoryItem = ({
-  data,
-  value,
-  icon: Icon,
-}: CategoryItemProps) => {
-
-  const router = useRouter()
+export const CategoryItem = ({ data, value, icon: Icon }: CategoryItemProps) => {
+  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   const currentCategoryId = searchParams.get("categoryId") ?? "";
   const currentTitle = searchParams.get("title") ?? "";
-  const isSelected =  currentCategoryId === value;
+  const isSelected = currentCategoryId === value;
 
   const handleClick = () => {
     const url = qs.stringifyUrl(
@@ -36,17 +31,17 @@ export const CategoryItem = ({
           categoryId: isSelected ? null : value,
         },
       },
-      { skipEmptyString: true, skipNull: true }
+      { skipEmptyString: true, skipNull: true },
     );
 
-    router.replace(url)
+    router.replace(url);
   };
 
   return (
     <button
       className={cn(
         "py-2 px-3 flex gap-1.5 items-center text-sm rounded-full border border-slate-200 hover:border-sky-700 transition-colors",
-        isSelected && "border-sky-700 bg-sky-200/20 text-sky-800"
+        isSelected && "border-sky-700 bg-sky-200/20 text-sky-800",
       )}
       onClick={handleClick}
     >

@@ -22,39 +22,37 @@ export const CourseProgressButton = ({
   isCompleted,
   nextChapterId,
 }: CourseProgressButtonProps) => {
-  const router = useRouter()
-  const confetti = useConfettiStore()
-  const [isLoading, setIsLoading] = useState(false)
+  const router = useRouter();
+  const confetti = useConfettiStore();
+  const [isLoading, setIsLoading] = useState(false);
 
   const onClick = async () => {
     try {
-      setIsLoading(true)
+      setIsLoading(true);
 
       await axios.put(`/api/courses/${courseId}/chapters/${chapterId}/progress`, {
-        isCompleted: !isCompleted
-      })
+        isCompleted: !isCompleted,
+      });
 
       //The user reach the end of the course
-      if(!isCompleted && !nextChapterId){
-        confetti.onOpen()
+      if (!isCompleted && !nextChapterId) {
+        confetti.onOpen();
       }
 
-      if(!isCompleted && nextChapterId){
-        router.push(`/courses/${courseId}/chapters/${nextChapterId}`)
+      if (!isCompleted && nextChapterId) {
+        router.push(`/courses/${courseId}/chapters/${nextChapterId}`);
       }
 
-      toast.success("Progress Updated")
-      router.refresh()
-
+      toast.success("Progreso actualizado");
+      router.refresh();
     } catch (error) {
-      toast.error("Something went wrong")
+      toast.error("Algo salió mal");
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
-  
+  };
+
   const Icon = isCompleted ? XCircle : CheckCircle;
-  
 
   return (
     <Button
@@ -64,7 +62,7 @@ export const CourseProgressButton = ({
       onClick={onClick}
       disabled={isLoading}
     >
-      {isCompleted ? "Not Completed" : "Mark as complete"}
+      {isCompleted ? "Marcar como no completado" : "Marcar como completado"}
       <Icon className="h-4 w-4 ml-2" />
     </Button>
   );

@@ -62,11 +62,10 @@ export async function getCourses({ title, userId, categoryId }: getCourses) {
           ...course,
           progress: courseProgress,
         };
-      })
+      }),
     );
 
     return coursesWithProgress;
-    
   } catch (error) {
     console.log("[GET_COURSES]");
     console.log(error);

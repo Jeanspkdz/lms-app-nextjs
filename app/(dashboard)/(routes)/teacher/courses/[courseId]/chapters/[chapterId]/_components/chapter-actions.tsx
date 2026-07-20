@@ -21,39 +21,38 @@ export const ChapterActions = ({
   courseId,
   isPublished,
 }: ChapterActionsProps) => {
-
-  const [isLoading, setIsLoading] = useState(false)
-  const router = useRouter()
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
 
   const onChangeChapterState = async (isPublished: boolean) => {
-      try {
-        setIsLoading(true)
-
-        await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}/state`)
-        toast.success(`Chapter ${isPublished ? "UnPublished" : "Published"}`)
-        router.refresh()
-      } catch (error) {
-        toast.error("Something went wrong")
-      }finally{
-        setIsLoading(false)
-      }
-  }
-
-  const onDelete = async ()  => {
     try {
-      setIsLoading(true)
+      setIsLoading(true);
 
-      await axios.delete(`/api/courses/${courseId}/chapters/${chapterId}`)
-
-      toast.success("Chapter Deleted")
-      router.push(`/teacher/courses/${courseId}`)
-      router.refresh()
+      await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}/state`);
+      toast.success(`Capítulo ${isPublished ? "despublicado" : "publicado"}`);
+      router.refresh();
     } catch (error) {
-      toast.error("Something went wrong")
-    }finally{
-      setIsLoading(false)
+      toast.error("Algo salió mal");
+    } finally {
+      setIsLoading(false);
     }
-  }
+  };
+
+  const onDelete = async () => {
+    try {
+      setIsLoading(true);
+
+      await axios.delete(`/api/courses/${courseId}/chapters/${chapterId}`);
+
+      toast.success("Capítulo eliminado");
+      router.push(`/teacher/courses/${courseId}`);
+      router.refresh();
+    } catch (error) {
+      toast.error("Algo salió mal");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <div className="flex items-center gap-x-2">
@@ -63,7 +62,7 @@ export const ChapterActions = ({
         variant={"outline"}
         size={"sm"}
       >
-        {isPublished ? "Unpublish" : "Publish"}
+        {isPublished ? "Despublicar" : "Publicar"}
       </Button>
 
       <ConfirmModal onConfirm={onDelete}>

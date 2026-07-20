@@ -1,8 +1,9 @@
-@import '@uploadthing/react/styles.css' layer(base);
+@import "@uploadthing/react/styles.css" layer(base);
+@source "../node_modules/streamdown/dist/*.js";
 
-@import 'tailwindcss';
+@import "tailwindcss";
 
-@source '../node_modules/.pnpm/@uploadthing+react@7.3.3_ne_79ad71455fef59efdcca175561633d72/node_modules/@uploadthing/react/dist/**';
+@source '../node_modules/@uploadthing/react/dist/**';
 
 @custom-variant dark (&:is(.dark *));
 

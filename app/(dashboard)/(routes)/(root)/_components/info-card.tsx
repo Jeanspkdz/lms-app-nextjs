@@ -8,12 +8,7 @@ interface InfoCardProps {
   icon: LucideIcon;
 }
 
-export const InfoCard = ({
-  variant,
-  label,
-  icon: Icon,
-  numberOfItems,
-}: InfoCardProps) => {
+export const InfoCard = ({ variant, label, icon: Icon, numberOfItems }: InfoCardProps) => {
   return (
     <div className="border rounded-md flex items-center gap-x-2 p-3">
       <IconBadge variant={variant} icon={Icon} />
@@ -21,7 +16,7 @@ export const InfoCard = ({
       <div>
         <p className="font-medium">{label}</p>
         <p className="text-gray-500 text-sm">
-          {numberOfItems} {numberOfItems === 1 ? "Courses" : "Course"}
+          {numberOfItems} {numberOfItems === 1 ? "curso" : "cursos"}
         </p>
       </div>
     </div>

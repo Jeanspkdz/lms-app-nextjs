@@ -4,29 +4,29 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: Promise<{ courseId: string }> }
+  { params }: { params: Promise<{ courseId: string }> },
 ) {
+  await auth.protect();
   try {
-    const {userId} = await auth()
-    if(!userId){
-      return new NextResponse("Unauthorized", {status: 401})
+    const { userId } = await auth();
+    if (!userId) {
+      return new NextResponse("Unauthorized", { status: 401 });
     }
 
-    const {url} = await req.json()
-    
+    const { url } = await req.json();
 
-    const {courseId} = await params
+    const { courseId } = await params;
 
     //Verify if the user who is adding the new attachments is the owner of the current course
     const courseOwner = await db.course.findUnique({
       where: {
         id: courseId,
-        userId: userId
-      }
-    })
+        userId: userId,
+      },
+    });
 
-    if(!courseOwner){
-      return new NextResponse("Unauthorized", {status: 401})
+    if (!courseOwner) {
+      return new NextResponse("Unauthorized", { status: 401 });
     }
 
     const attachment = await db.attachment.create({
@@ -34,13 +34,12 @@ export async function POST(
         url,
         name: url.split("/").pop(),
         courseId,
-      }
-    })
+      },
+    });
 
-    return NextResponse.json(attachment)
-
+    return NextResponse.json(attachment);
   } catch (error) {
     console.log("COURSE_ID_ATTACHMENTS", error);
-    return new NextResponse("Internal Error", {status: 500})
+    return new NextResponse("Internal Error", { status: 500 });
   }
 }

@@ -1,99 +1,96 @@
-import { db } from "@/lib/db"
-import { Chapter, Course , Attachment} from "@prisma/client"
+import { db } from "@/lib/db";
+import { Chapter, Course, Attachment } from "@prisma/client";
 
 interface GetChapterProps {
-  userId: string
-  courseId: Course["id"]
-  chapterId: Chapter["id"]
+  userId: string;
+  courseId: Course["id"];
+  chapterId: Chapter["id"];
 }
 
-export const getChapter = async ({userId, chapterId, courseId}: GetChapterProps) => {
+export const getChapter = async ({ userId, chapterId, courseId }: GetChapterProps) => {
   try {
-      const purchase = await db.purchase.findUnique({
-        where: {
-          userId_courseId: {
-            userId,
-            courseId,
-          }
-        }
-      })
-
-      const course = await db.course.findUnique({
-        where: {
-          isPublished: true,
-          id: courseId,
+    const purchase = await db.purchase.findUnique({
+      where: {
+        userId_courseId: {
+          userId,
+          courseId,
         },
-        select: {
-          price: true,
-        }
-      })
+      },
+    });
 
-      const chapter = await db.chapter.findUnique({
+    const course = await db.course.findUnique({
+      where: {
+        isPublished: true,
+        id: courseId,
+      },
+      select: {
+        price: true,
+      },
+    });
+
+    const chapter = await db.chapter.findUnique({
+      where: {
+        id: chapterId,
+        isPublished: true,
+      },
+    });
+
+    if (!course || !chapter) {
+      throw new Error("Course or chapter not found");
+    }
+
+    let muxData = null;
+    let attachments: Attachment[] = [];
+    let nextChapter: Chapter | null = null;
+
+    // Load the chapter data to show to the User
+    if (purchase) {
+      attachments = await db.attachment.findMany({
         where: {
-          id: chapterId,
+          courseId,
+        },
+      });
+    }
+
+    if (chapter.isFree || purchase) {
+      muxData = await db.muxData.findUnique({
+        where: {
+          chapterId,
+        },
+      });
+
+      nextChapter = await db.chapter.findFirst({
+        where: {
+          courseId,
           isPublished: true,
-        }
-      })
-
-
-      if( !course || !chapter) {
-        throw new Error("Course or chapter not found")
-      }
-
-      let muxData = null
-      let attachments: Attachment[] = []
-      let nextChapter: Chapter | null = null
-
-      // Load the chapter data to show to the User
-      if(purchase){
-        attachments = await db.attachment.findMany({
-          where: {
-            courseId,
-          }
-        })
-      }
-
-      if(chapter.isFree || purchase){
-        muxData = await db.muxData.findUnique({
-          where: {
-            chapterId
-          }
-        })
-
-        nextChapter = await db.chapter.findFirst({
-          where: {
-            courseId,
-            isPublished: true,
-            position: {
-              gt: chapter.position
-            }
+          position: {
+            gt: chapter.position,
           },
-          orderBy: {
-            position: "asc"
-          }
-        })
-      }
+        },
+        orderBy: {
+          position: "asc",
+        },
+      });
+    }
 
+    const userProgress = await db.userProgress.findUnique({
+      where: {
+        userId_chapterId: {
+          userId,
+          chapterId,
+        },
+      },
+    });
 
-      const userProgress = await db.userProgress.findUnique({
-        where: {
-          userId_chapterId: {
-            userId,
-            chapterId,
-          }
-        }
-      })
-
-      return {
-        chapter, 
-        course,
-        attachments,
-        muxData,
-        nextChapter,
-        userProgress,
-        purchase,
-      }
-
+    return {
+      chapter,
+      course,
+      attachments,
+      muxData,
+      nextChapter,
+      userProgress,
+      purchase,
+    };
   } catch (error) {
     console.log("[GET_CHAPTER]", error);
     return {
@@ -104,7 +101,6 @@ export const getChapter = async ({userId, chapterId, courseId}: GetChapterProps)
       nextChapter: null,
       userProgress: null,
       purchase: null,
-    }
+    };
   }
-
-}
+};

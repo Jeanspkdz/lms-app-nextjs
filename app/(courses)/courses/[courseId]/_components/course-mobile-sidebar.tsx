@@ -1,4 +1,4 @@
-import { Sheet , SheetTrigger, SheetContent} from "@/components/ui/sheet"
+import { Sheet, SheetTrigger, SheetContent } from "@/components/ui/sheet";
 import { Chapter, Course, UserProgress } from "@prisma/client";
 import { Menu } from "lucide-react";
 import { CourseSidebar } from "./course-sidebar";
@@ -13,7 +13,6 @@ interface CourseMobileSidebar {
   creatorName: string;
 }
 
-
 export const CourseMobileSidebar = ({
   course,
   progressCount,
@@ -23,18 +22,13 @@ export const CourseMobileSidebar = ({
     <div>
       <Sheet>
         <SheetTrigger className="md:hidden pr-4 hover:opacity-75">
-          <Menu/>
+          <Menu />
         </SheetTrigger>
 
         <SheetContent side={"left"} className="p-0 max-w-72">
-          <CourseSidebar
-            course={course}
-            progressCount={progressCount}
-            creatorName={creatorName}
-          />
+          <CourseSidebar course={course} progressCount={progressCount} creatorName={creatorName} />
         </SheetContent>
       </Sheet>
-
     </div>
-  )
-}
+  );
+};

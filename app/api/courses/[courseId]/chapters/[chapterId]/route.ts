@@ -11,15 +11,13 @@ const mux = new Mux({
 });
 
 const isMuxNotFoundError = (error: unknown) =>
-  typeof error === "object" &&
-  error !== null &&
-  "status" in error &&
-  error.status === 404;
+  typeof error === "object" && error !== null && "status" in error && error.status === 404;
 
 export async function GET(
   _req: NextRequest,
-  { params }: { params: Promise<{ courseId: string; chapterId: string }> }
+  { params }: { params: Promise<{ courseId: string; chapterId: string }> },
 ) {
+  await auth.protect();
   try {
     const { chapterId, courseId } = await params;
     const { userId } = await auth();
@@ -64,22 +62,23 @@ export async function GET(
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: Promise<{ courseId: string; chapterId: string }> }
+  { params }: { params: Promise<{ courseId: string; chapterId: string }> },
 ) {
+  await auth.protect();
   try {
     const { chapterId, courseId } = await params;
 
-    const {userId}  = await auth();
+    const { userId } = await auth();
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
-    
+
     const ownCourse = await db.course.findUnique({
       where: {
         id: courseId,
         userId,
-      }
-    })
+      },
+    });
     if (!ownCourse) return new NextResponse("Unauthorized", { status: 401 });
-    
+
     const { isPublished, ...values }: Chapter = await req.json();
 
     //Updated chapter
@@ -122,7 +121,6 @@ export async function PATCH(
     }
 
     return NextResponse.json(chapter);
-
   } catch (error) {
     console.log("[COURSES_CHAPTER_ID]", error);
     return new NextResponse("Internal Error", { status: 500 });
@@ -131,75 +129,72 @@ export async function PATCH(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: Promise<{ courseId: string; chapterId: string }> }
+  { params }: { params: Promise<{ courseId: string; chapterId: string }> },
 ) {
-
+  await auth.protect();
   try {
-
     const { chapterId, courseId } = await params;
 
-    const {userId}  = await auth();
+    const { userId } = await auth();
     if (!userId) return new NextResponse("Unauthorized", { status: 401 });
-    
+
     const ownCourse = await db.course.findUnique({
       where: {
         id: courseId,
         userId,
-      }
-    })
+      },
+    });
     if (!ownCourse) return new NextResponse("Unauthorized", { status: 401 });
 
     //Check if the chapter id exists
     const chapter = await db.chapter.findUnique({
       where: {
-        id: chapterId
+        id: chapterId,
       },
       include: {
         muxData: true,
-      }
-    })
+      },
+    });
 
-    if(!chapter){
-      return new Response("Chapter Not Found", {status: 500})
+    if (!chapter) {
+      return new Response("Chapter Not Found", { status: 500 });
     }
 
     //Delete chapter
     const chapterDeleted = await db.chapter.delete({
       where: {
-        id: chapter.id
-      }
-    })
+        id: chapter.id,
+      },
+    });
 
-    if(chapter.muxData){
-      await deleteMuxAssetIfUnreferenced(chapter.muxData.assetId)
+    if (chapter.muxData) {
+      await deleteMuxAssetIfUnreferenced(chapter.muxData.assetId);
     }
 
     //Check if the course have more than 1 chapter published to change isPublished to false
     const numPublishedChapters = await db.chapter.count({
-        where: {
-          course: {
-            id: courseId,
-          },
-          isPublished: true,
-        }
-    })
+      where: {
+        course: {
+          id: courseId,
+        },
+        isPublished: true,
+      },
+    });
 
-    if(numPublishedChapters === 0){
+    if (numPublishedChapters === 0) {
       await db.course.update({
         where: {
-          id: courseId
+          id: courseId,
         },
         data: {
-          isPublished: false
-        }
-      })
+          isPublished: false,
+        },
+      });
     }
 
-    return NextResponse.json(chapterDeleted)
-
-
+    return NextResponse.json(chapterDeleted);
   } catch (error) {
     console.log("[CHAPTER_ID_DELETE]", error);
-    return new NextResponse("Internal Error", {status: 500})
+    return new NextResponse("Internal Error", { status: 500 });
   }
 }

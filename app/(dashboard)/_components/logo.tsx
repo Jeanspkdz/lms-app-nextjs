@@ -1,14 +1,13 @@
-import Image from "next/image"
-
+import Image from "next/image";
 
 export const Logo = () => {
   return (
     <Image
-      height={130}
-      width={130}
-      // style={{width: "130px", height:"130px"}}
-      alt="Logo"
-      src={"/logo.svg"}
+      width={168}
+      height={43}
+      className="h-auto w-full max-w-[168px]"
+      alt="Learnova"
+      src="/logo.svg"
     />
-  )
-}
+  );
+};

@@ -43,9 +43,7 @@ async function loadManifest() {
     return emptyManifest();
   }
 
-  const manifest = JSON.parse(
-    await readFile(manifestPath, "utf8")
-  ) as DemoAssetManifest;
+  const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as DemoAssetManifest;
 
   if (manifest.version !== 1) {
     throw new Error(`Unsupported demo manifest version: ${manifest.version}`);
@@ -68,12 +66,12 @@ async function uploadFile(fileName: string): Promise<DemoUploadedFile> {
   const result = await uploadThing.uploadFiles(
     new UTFile([contents], fileName, {
       customId: `learnova-demo-${fileName}`,
-    })
+    }),
   );
 
   if (result.error || !result.data) {
     throw new Error(
-      `UploadThing failed for ${fileName}: ${result.error?.message ?? "Unknown error"}`
+      `UploadThing failed for ${fileName}: ${result.error?.message ?? "Unknown error"}`,
     );
   }
 
@@ -88,12 +86,7 @@ async function muxAssetIsReusable(assetId: string) {
     const asset = await mux.video.assets.retrieve(assetId);
     return asset.test !== true;
   } catch (error) {
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "status" in error &&
-      error.status === 404
-    ) {
+    if (typeof error === "object" && error !== null && "status" in error && error.status === 404) {
       return false;
     }
     throw error;
@@ -153,7 +146,7 @@ async function main() {
   }
 
   console.log(
-    `Provisioned ${Object.keys(manifest.files).length} UploadThing files and ${Object.keys(manifest.mux).length} Mux assets.`
+    `Provisioned ${Object.keys(manifest.files).length} UploadThing files and ${Object.keys(manifest.mux).length} Mux assets.`,
   );
 }
 

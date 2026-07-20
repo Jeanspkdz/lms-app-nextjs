@@ -8,10 +8,7 @@ const mux = new Mux({
 });
 
 const isNotFound = (error: unknown) =>
-  typeof error === "object" &&
-  error !== null &&
-  "status" in error &&
-  error.status === 404;
+  typeof error === "object" && error !== null && "status" in error && error.status === 404;
 
 async function main() {
   const chapters = await db.chapter.findMany({

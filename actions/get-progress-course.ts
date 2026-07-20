@@ -2,11 +2,7 @@
 
 import { db } from "@/lib/db";
 
-
-export async function getProgress({
-  courseId,
-  userId,
-}: Record<"userId" | "courseId", string>) {
+export async function getProgress({ courseId, userId }: Record<"userId" | "courseId", string>) {
   try {
     // Get ;published chapter by course
     const publishedChapters = await db.chapter.findMany({
@@ -30,13 +26,12 @@ export async function getProgress({
     });
 
     //Find chapters by course
-    const progressPercentage =
-      (completedChapters / publishedChapters.length) * 100;
+    const progressPercentage = (completedChapters / publishedChapters.length) * 100;
 
     return progressPercentage;
   } catch (error) {
     console.log("[GET_PROCESS_COURSE_ACTION]");
     console.log(error);
-    return 0
+    return 0;
   }
 }
