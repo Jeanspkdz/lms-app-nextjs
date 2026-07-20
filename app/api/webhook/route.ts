@@ -38,7 +38,6 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Stripe can retry a webhook, so recording a purchase must be idempotent.
     await db.purchase.upsert({
       where: {
         userId_courseId: {

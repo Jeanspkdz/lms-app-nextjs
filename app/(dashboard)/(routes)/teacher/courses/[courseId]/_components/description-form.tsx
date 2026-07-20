@@ -13,7 +13,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { Textarea } from "@/components/ui/textarea";
+import { Editor } from "@/components/editor";
+import { Preview } from "@/components/preview";
 
 interface DescriptionFormProps {
   initialData: Course;
@@ -67,9 +68,10 @@ export const DescriptionForm = ({ initialData, courseId }: DescriptionFormProps)
       </div>
 
       {!isEditing && (
-        <p className={cn("text-sm mt-2", !initialData.description && "text-slate-500 italic")}>
-          {initialData.description || "Sin descripción"}
-        </p>
+        <div className={cn("text-sm mt-2", !initialData.description && "text-slate-500 italic")}>
+          {!initialData.description && "Sin descripción"}
+          {initialData.description && <Preview value={initialData.description} />}
+        </div>
       )}
 
       {isEditing && (
@@ -81,11 +83,7 @@ export const DescriptionForm = ({ initialData, courseId }: DescriptionFormProps)
               render={({ field }) => (
                 <FormItem>
                   <FormControl>
-                    <Textarea
-                      disabled={isSubmitting}
-                      placeholder="p. ej. 'Este curso trata sobre...'"
-                      {...field}
-                    />
+                    <Editor value={field.value} onChange={field.onChange} />
                   </FormControl>
 
                   <FormMessage />
