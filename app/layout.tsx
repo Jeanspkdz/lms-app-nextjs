@@ -9,8 +9,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Learnova",
-  description:
-    "Aprende en línea, descubre nuevos cursos y gestiona fácilmente tu progreso.",
+  description: "Aprende en línea, descubre nuevos cursos y gestiona fácilmente tu progreso.",
 };
 
 export default function RootLayout({

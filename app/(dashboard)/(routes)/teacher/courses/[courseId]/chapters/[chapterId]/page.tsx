@@ -71,7 +71,9 @@ export default async function ChapterIdPage({
             <div className="flex items-center justify-between w-full">
               <div className="flex flex-col gap-y-2">
                 <h1 className="text-2xl font-medium">Creación del capítulo</h1>
-                <span className="text-sm text-slate-700">Completa todos los campos {completionText}</span>
+                <span className="text-sm text-slate-700">
+                  Completa todos los campos {completionText}
+                </span>
               </div>
 
               <ChapterActions

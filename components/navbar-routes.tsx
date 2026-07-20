@@ -19,9 +19,9 @@ export const NavbarRoutes = () => {
     <>
       {isSearchPage && (
         <div className="hidden md:block">
-          <Suspense fallback={null}>
             <SearchInput />
-          </Suspense>
+          {/* <Suspense fallback={null}> */}
+          {/* </Suspense> */}
         </div>
       )}
 

@@ -73,7 +73,7 @@ export async function POST(request: Request) {
   }));
 
   const instructions = `
-Eres el asistente de cursos de una plataforma LMS.
+Eres el asistente de cursos de una plataforma Learnova - LMS.
 
 Tu objetivo es ayudar al usuario a descubrir y comparar los cursos publicados
 del catálogo proporcionado más abajo.

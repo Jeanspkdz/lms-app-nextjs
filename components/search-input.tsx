@@ -17,7 +17,6 @@ export const SearchInput = () => {
   const [value, setValue] = useState("");
   const debounceValue = useDebounce(value);
 
-  // TODO: a posibble Custom HOOK ?
   useEffect(() => {
     const url = qs.stringifyUrl(
       {

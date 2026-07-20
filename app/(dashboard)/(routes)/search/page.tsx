@@ -35,15 +35,15 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   return (
     <div className="p-6">
       <div className="md:hidden block mb-6">
-        <Suspense fallback={null}>
           <SearchInput />
-        </Suspense>
+        {/* <Suspense fallback={<p>Cargando buscador...</p>}> */}
+        {/* </Suspense> */}
       </div>
 
       <div>
-        <Suspense fallback={null}>
-          <Categories items={categories} />
-        </Suspense>
+        {/* <Suspense fallback={null}> */}
+        <Categories items={categories} />
+        {/* </Suspense> */}
 
         <CoursesList items={courses!} />
       </div>

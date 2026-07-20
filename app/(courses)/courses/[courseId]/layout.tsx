@@ -13,7 +13,6 @@ export default async function LayoutCourseChapters({
   children: React.ReactNode;
   params: Promise<{ courseId: string }>;
 }) {
-  // Validation
   const { userId } = await auth.protect();
   const { courseId } = await params;
   if (!userId) redirect("/");
