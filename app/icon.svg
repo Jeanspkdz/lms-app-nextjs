@@ -1,0 +1,19 @@
+<svg viewBox="0 0 620 620" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .brand-blue { fill: #1863ac; }
+      .petal { fill: #f5f6f7; }
+    </style>
+  </defs>
+
+  <g transform="translate(310,310)">
+    <circle r="220" class="brand-blue"/>
+
+    <g class="petal">
+      <path d="M 0,0 Q -58,-42 0,-115 Q 58,-42 0,0 Z" transform="rotate(0)"/>
+      <path d="M 0,0 Q -58,-42 0,-115 Q 58,-42 0,0 Z" transform="rotate(90)"/>
+      <path d="M 0,0 Q -58,-42 0,-115 Q 58,-42 0,0 Z" transform="rotate(180)"/>
+      <path d="M 0,0 Q -58,-42 0,-115 Q 58,-42 0,0 Z" transform="rotate(270)"/>
+    </g>
+  </g>
+</svg>
