@@ -5,14 +5,14 @@ import Mux from "@mux/mux-node";
 import { UTApi, UTFile } from "uploadthing/server";
 
 import {
-  DEMO_COURSES,
-  DEMO_MANIFEST_PATH,
-  type DemoAssetManifest,
-  type DemoUploadedFile,
-} from "./demo-content";
-import { loadDemoEnv } from "./demo-env";
+  SEED_COURSES,
+  SEED_MANIFEST_PATH,
+  type SeedAssetManifest,
+  type SeedUploadedFile,
+} from "./seed-content";
+import { loadSeedEnv } from "./seed-env";
 
-loadDemoEnv();
+loadSeedEnv();
 
 const requiredEnv = (name: string) => {
   const value = process.env[name];
@@ -23,7 +23,7 @@ const requiredEnv = (name: string) => {
 };
 
 const assetsDirectory = path.resolve(requiredEnv("DEMO_ASSETS_DIR"));
-const manifestPath = path.resolve(DEMO_MANIFEST_PATH);
+const manifestPath = path.resolve(SEED_MANIFEST_PATH);
 const uploadThing = new UTApi({
   token: requiredEnv("UPLOADTHING_TOKEN"),
 });
@@ -32,7 +32,7 @@ const mux = new Mux({
   tokenSecret: requiredEnv("MUX_TOKEN_SECRET"),
 });
 
-const emptyManifest = (): DemoAssetManifest => ({
+const emptyManifest = (): SeedAssetManifest => ({
   version: 1,
   files: {},
   mux: {},
@@ -43,7 +43,7 @@ async function loadManifest() {
     return emptyManifest();
   }
 
-  const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as DemoAssetManifest;
+  const manifest = JSON.parse(await readFile(manifestPath, "utf8")) as SeedAssetManifest;
 
   if (manifest.version !== 1) {
     throw new Error(`Unsupported demo manifest version: ${manifest.version}`);
@@ -52,14 +52,14 @@ async function loadManifest() {
   return manifest;
 }
 
-async function saveManifest(manifest: DemoAssetManifest) {
+async function saveManifest(manifest: SeedAssetManifest) {
   await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
-async function uploadFile(fileName: string): Promise<DemoUploadedFile> {
+async function uploadFile(fileName: string): Promise<SeedUploadedFile> {
   const filePath = path.join(assetsDirectory, fileName);
   if (!existsSync(filePath)) {
-    throw new Error(`Demo asset not found: ${filePath}`);
+    throw new Error(`Seed asset not found: ${filePath}`);
   }
 
   const contents = Uint8Array.from(await readFile(filePath));
@@ -97,7 +97,7 @@ async function main() {
   const manifest = await loadManifest();
   const requiredFiles = new Set<string>();
 
-  for (const course of DEMO_COURSES) {
+  for (const course of SEED_COURSES) {
     requiredFiles.add(course.coverFile);
     requiredFiles.add(course.videoFile);
     if ("attachmentFile" in course) {
@@ -116,7 +116,7 @@ async function main() {
     await saveManifest(manifest);
   }
 
-  for (const course of DEMO_COURSES) {
+  for (const course of SEED_COURSES) {
     const current = manifest.mux[course.slug];
     if (current && (await muxAssetIsReusable(current.assetId))) {
       console.log(`Reusing Mux asset for: ${course.category}`);

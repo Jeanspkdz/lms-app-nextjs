@@ -10,11 +10,10 @@
     "typecheck": "tsc --noEmit",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "mux:repair": "tsx scripts/repair-mux-assets.ts",
-    "demo:provision": "tsx scripts/demo-provision.ts",
-    "demo:seed": "tsx scripts/seed.ts",
-    "demo:setup": "pnpm demo:provision && pnpm demo:seed",
-    "demo:verify": "tsx scripts/demo-verify.ts"
+    "seed:provision": "tsx scripts/seed-provision.ts",
+    "seed:run": "tsx scripts/seed.ts",
+    "seed:setup": "pnpm seed:provision && pnpm seed:run",
+    "seed:verify": "tsx scripts/seed-verify.ts"
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.34",

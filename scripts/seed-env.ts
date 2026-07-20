@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-export function loadDemoEnv() {
+export function loadSeedEnv() {
   for (const fileName of [".env", ".env.local"]) {
     const filePath = path.resolve(fileName);
 

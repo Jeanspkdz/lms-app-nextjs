@@ -2,10 +2,10 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { PrismaClient } from "@prisma/client";
 
-import { DEMO_COURSES, DEMO_MANIFEST_PATH, type DemoAssetManifest } from "./demo-content";
-import { loadDemoEnv } from "./demo-env";
+import { SEED_COURSES, SEED_MANIFEST_PATH, type SeedAssetManifest } from "./seed-content";
+import { loadSeedEnv } from "./seed-env";
 
-loadDemoEnv();
+loadSeedEnv();
 
 const db = new PrismaClient();
 
@@ -18,20 +18,20 @@ const requiredEnv = (name: string) => {
 };
 
 async function loadManifest() {
-  const manifestPath = path.resolve(DEMO_MANIFEST_PATH);
-  return JSON.parse(await readFile(manifestPath, "utf8")) as DemoAssetManifest;
+  const manifestPath = path.resolve(SEED_MANIFEST_PATH);
+  return JSON.parse(await readFile(manifestPath, "utf8")) as SeedAssetManifest;
 }
 
 async function main() {
   const teacherId = requiredEnv("DEMO_TEACHER_ID");
   const manifest = await loadManifest();
 
-  if (Object.keys(manifest.mux).length !== DEMO_COURSES.length || manifest.version !== 1) {
-    throw new Error("Demo assets are incomplete. Run pnpm demo:provision first.");
+  if (Object.keys(manifest.mux).length !== SEED_COURSES.length || manifest.version !== 1) {
+    throw new Error("Seed assets are incomplete. Run pnpm seed:provision first.");
   }
 
   // Remove only records created by the previous deterministic-ID seed.
-  // Database cascades clean related demo rows without calling Mux or UploadThing.
+  // Database cascades clean related seeded rows without calling Mux or UploadThing.
   await db.course.deleteMany({
     where: {
       id: { startsWith: "learnova-demo-course-" },
@@ -39,7 +39,7 @@ async function main() {
     },
   });
 
-  for (const courseDefinition of DEMO_COURSES) {
+  for (const courseDefinition of SEED_COURSES) {
     const category = await db.category.upsert({
       where: { name: courseDefinition.category },
       create: { name: courseDefinition.category },
@@ -169,7 +169,7 @@ async function main() {
   }
 
   console.log(
-    `Finished. Seeded ${DEMO_COURSES.length} courses and ${DEMO_COURSES.length * 3} chapters.`,
+    `Finished. Seeded ${SEED_COURSES.length} courses and ${SEED_COURSES.length * 3} chapters.`,
   );
 }
 

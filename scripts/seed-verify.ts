@@ -3,10 +3,10 @@ import path from "node:path";
 import Mux from "@mux/mux-node";
 import { PrismaClient } from "@prisma/client";
 
-import { DEMO_COURSES, DEMO_MANIFEST_PATH, type DemoAssetManifest } from "./demo-content";
-import { loadDemoEnv } from "./demo-env";
+import { SEED_COURSES, SEED_MANIFEST_PATH, type SeedAssetManifest } from "./seed-content";
+import { loadSeedEnv } from "./seed-env";
 
-loadDemoEnv();
+loadSeedEnv();
 
 const db = new PrismaClient();
 
@@ -31,10 +31,10 @@ const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3
 
 async function main() {
   const manifest = JSON.parse(
-    await readFile(path.resolve(DEMO_MANIFEST_PATH), "utf8"),
-  ) as DemoAssetManifest;
+    await readFile(path.resolve(SEED_MANIFEST_PATH), "utf8"),
+  ) as SeedAssetManifest;
   const teacherId = requiredEnv("DEMO_TEACHER_ID");
-  const courseTitles = DEMO_COURSES.map((course) => course.title);
+  const courseTitles = SEED_COURSES.map((course) => course.title);
   const courses = await db.course.findMany({
     where: {
       userId: teacherId,
@@ -49,7 +49,7 @@ async function main() {
     },
   });
 
-  assert(courses.length === 7, `Expected 7 demo courses, found ${courses.length}`);
+  assert(courses.length === 7, `Expected 7 seeded courses, found ${courses.length}`);
   assert(
     courses.every(
       (course) =>
@@ -77,15 +77,15 @@ async function main() {
         course.chapters[0].isFree &&
         course.chapters.slice(1).every((chapter) => !chapter.isFree),
     ),
-    "One or more demo courses have invalid publication or preview state",
+    "One or more seeded courses have invalid publication or preview state",
   );
   assert(
     courses.reduce((count, course) => count + course.chapters.length, 0) === 21,
-    "Expected 21 demo chapters",
+    "Expected 21 seeded chapters",
   );
   assert(
     courses.reduce((count, course) => count + course.attachments.length, 0) === 1,
-    "Expected exactly one demo attachment",
+    "Expected exactly one seeded attachment",
   );
   assert(
     courses.every(
@@ -96,7 +96,7 @@ async function main() {
   assert(
     new Set(courses.flatMap((course) => course.chapters.map((chapter) => chapter.muxData?.assetId)))
       .size === 7,
-    "Expected seven distinct Mux assets across the demo courses",
+    "Expected seven distinct Mux assets across the seeded courses",
   );
 
   const muxAssets = await Promise.all(

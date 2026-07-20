@@ -1,6 +1,6 @@
-export const DEMO_MANIFEST_PATH = ".demo-assets.json";
+export const SEED_MANIFEST_PATH = ".demo-assets.json";
 
-export const DEMO_COURSES = [
+export const SEED_COURSES = [
   {
     slug: "computer-science",
     category: "Computer Science",
@@ -193,21 +193,21 @@ export const DEMO_COURSES = [
   },
 ] as const;
 
-export type DemoCourse = (typeof DEMO_COURSES)[number];
+export type SeedCourse = (typeof SEED_COURSES)[number];
 
-export interface DemoUploadedFile {
+export interface SeedUploadedFile {
   key: string;
   url: string;
 }
 
-export interface DemoMuxAsset {
+export interface SeedMuxAsset {
   assetId: string;
   playbackId: string;
   sourceFile: string;
 }
 
-export interface DemoAssetManifest {
+export interface SeedAssetManifest {
   version: 1;
-  files: Record<string, DemoUploadedFile>;
-  mux: Record<string, DemoMuxAsset>;
+  files: Record<string, SeedUploadedFile>;
+  mux: Record<string, SeedMuxAsset>;
 }
