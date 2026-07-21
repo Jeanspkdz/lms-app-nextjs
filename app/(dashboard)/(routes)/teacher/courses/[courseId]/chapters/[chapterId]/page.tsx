@@ -52,7 +52,7 @@ export default async function ChapterIdPage({
     <>
       {!chapter.isPublished && (
         <Banner
-          label="Este capítulo no está publicado. No será visible en el curso"
+          label="This chapter is not published. It will not be visible in the course"
           variant={"warning"}
         />
       )}
@@ -65,14 +65,14 @@ export default async function ChapterIdPage({
               className="flex items-center text-sm hover:opacity-75 transition-opacity mb-6"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Volver al curso
+              Back to course
             </Link>
 
             <div className="flex items-center justify-between w-full">
               <div className="flex flex-col gap-y-2">
-                <h1 className="text-2xl font-medium">Creación del capítulo</h1>
+                <h1 className="text-2xl font-medium">Chapter creation</h1>
                 <span className="text-sm text-slate-700">
-                  Completa todos los campos {completionText}
+                  Complete all fields {completionText}
                 </span>
               </div>
 
@@ -91,7 +91,7 @@ export default async function ChapterIdPage({
             <div>
               <div className="flex items-center gap-x-2">
                 <IconBadge icon={LayoutDashboard} />
-                <h2 className="text-xl">Personaliza tu capítulo</h2>
+                <h2 className="text-xl">Customize your chapter</h2>
               </div>
 
               <ChapterTitleForm chapterId={chapterId} courseId={courseId} initialData={chapter} />
@@ -106,7 +106,7 @@ export default async function ChapterIdPage({
             <div>
               <div className="flex items-center gap-x-2">
                 <IconBadge icon={Eye} />
-                <h2 className="text-xl">Configuración de acceso</h2>
+                <h2 className="text-xl">Access settings</h2>
               </div>
 
               <ChapterAccessForm initialData={chapter} courseId={courseId} chapterId={chapterId} />
@@ -116,7 +116,7 @@ export default async function ChapterIdPage({
           <div>
             <div className="flex items-center gap-x-2">
               <IconBadge icon={Video} />
-              <h2 className="text-xl">Agrega un video</h2>
+              <h2 className="text-xl">Add a video</h2>
             </div>
 
             <ChapterVideoForm chapterId={chapterId} courseId={courseId} initialData={chapter} />

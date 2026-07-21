@@ -43,10 +43,10 @@ export const CourseProgressButton = ({
         router.push(`/courses/${courseId}/chapters/${nextChapterId}`);
       }
 
-      toast.success("Progreso actualizado");
+      toast.success("Progress updated");
       router.refresh();
     } catch (error) {
-      toast.error("Algo salió mal");
+      toast.error("Something went wrong");
     } finally {
       setIsLoading(false);
     }
@@ -62,7 +62,7 @@ export const CourseProgressButton = ({
       onClick={onClick}
       disabled={isLoading}
     >
-      {isCompleted ? "Marcar como no completado" : "Marcar como completado"}
+      {isCompleted ? "Mark as not completed" : "Mark as completed"}
       <Icon className="h-4 w-4 ml-2" />
     </Button>
   );

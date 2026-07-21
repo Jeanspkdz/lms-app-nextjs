@@ -24,11 +24,11 @@ type AssistantErrorProps = {
 export function AssistantError({ onRetry }: AssistantErrorProps) {
   return (
     <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-      <p className="font-medium">No pudimos obtener una respuesta.</p>
-      <p className="mt-1 text-red-600">Verifica que el endpoint POST /api/chat esté disponible.</p>
+      <p className="font-medium">We couldn't get a response.</p>
+      <p className="mt-1 text-red-600">Check that the POST /api/chat endpoint is available.</p>
       <Button type="button" variant="outline" size="sm" className="mt-3 bg-white" onClick={onRetry}>
         <RefreshCw className="mr-2 size-4" />
-        Reintentar
+        Retry
       </Button>
     </div>
   );

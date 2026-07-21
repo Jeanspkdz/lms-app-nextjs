@@ -50,10 +50,10 @@ export const ChaptersItem = ({ chapter, onEdit }: ChaptersItemProps) => {
           <p className={cn(chapter.isPublished && "text-sky-700")}>{chapter.title}</p>
 
           <div className="ml-auto pr-2 flex items-center gap-x-2">
-            {chapter.isFree && <Badge>Gratis</Badge>}
+            {chapter.isFree && <Badge>Free</Badge>}
 
             <Badge className={cn("bg-slate-500", chapter.isPublished && "bg-sky-700")}>
-              {chapter.isPublished ? "Publicado" : "Borrador"}
+              {chapter.isPublished ? "Published" : "Draft"}
             </Badge>
 
             <Pencil

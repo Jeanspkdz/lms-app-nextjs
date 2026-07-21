@@ -41,10 +41,10 @@ export function Combobox({ onChange, options, value }: ComboboxProps) {
       </PopoverTrigger>
       <PopoverContent className="w-full p-0">
         <Command>
-          <CommandInput placeholder="Buscar..." />
+          <CommandInput placeholder="Search..." />
 
           <CommandList>
-            <CommandEmpty>No se encontraron resultados.</CommandEmpty>
+            <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup>
               {options.map((opt) => (
                 <CommandItem

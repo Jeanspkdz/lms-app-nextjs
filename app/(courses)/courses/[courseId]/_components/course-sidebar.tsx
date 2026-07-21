@@ -34,10 +34,9 @@ export const CourseSidebar = async ({ course, progressCount, creatorName }: Cour
       <div className="p-8 flex flex-col border-b">
         <h1 className="font-semibold">{course.title}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Creado por <span className="font-medium text-foreground">{creatorName}</span>
+          Created by <span className="font-medium text-foreground">{creatorName}</span>
         </p>
 
-        {/* //Todo Check purchase and add progrees acordingly */}
         {purchase && (
           <div className="mt-10">
             <CourseProgress variant="success" value={progressCount} />

@@ -44,11 +44,11 @@ export const CategoryForm = ({ initialData, courseId, options }: CategoryFormPro
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.patch(`/api/courses/${courseId}`, values);
-      toast.success("Curso actualizado");
+      toast.success("Course updated");
       toggleEdit(); // Return to the initial state
       router.refresh(); //Refresh the route to show latest data
     } catch (error) {
-      toast.error("Ocurrió un error");
+      toast.error("An error occurred");
     }
   };
 
@@ -57,14 +57,14 @@ export const CategoryForm = ({ initialData, courseId, options }: CategoryFormPro
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Categoría del curso
+        Course category
         <Button variant={"ghost"} onClick={toggleEdit}>
           {isEditing ? (
-            <>Cancelar</>
+            <>Cancel</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Editar categoría
+              Edit category
             </>
           )}
         </Button>
@@ -72,7 +72,7 @@ export const CategoryForm = ({ initialData, courseId, options }: CategoryFormPro
 
       {!isEditing && (
         <p className={cn("text-sm mt-2", !initialData.categoryId && "text-slate-500 italic")}>
-          {selectedOption?.label || "Sin categoría"}
+          {selectedOption?.label || "No category"}
         </p>
       )}
 
@@ -95,7 +95,7 @@ export const CategoryForm = ({ initialData, courseId, options }: CategoryFormPro
 
             <div className="flex items-center gap-x-2">
               <Button disabled={!isValid || isSubmitting} type="submit">
-                Guardar
+                Save
               </Button>
             </div>
           </form>

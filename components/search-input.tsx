@@ -37,7 +37,7 @@ export const SearchInput = () => {
       <Search className="absolute top-3 left-3 h-4 w-4" />
       <Input
         className="pl-10 rounded-full bg-slate-100 focus-visible:ring-slate-200"
-        placeholder="Buscar un curso"
+        placeholder="Search for a course"
         value={value}
         onChange={(e) => {
           setValue(e.target.value);

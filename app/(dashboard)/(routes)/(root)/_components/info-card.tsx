@@ -16,7 +16,7 @@ export const InfoCard = ({ variant, label, icon: Icon, numberOfItems }: InfoCard
       <div>
         <p className="font-medium">{label}</p>
         <p className="text-gray-500 text-sm">
-          {numberOfItems} {numberOfItems === 1 ? "curso" : "cursos"}
+          {numberOfItems} {numberOfItems === 1 ? "course" : "courses"}
         </p>
       </div>
     </div>

@@ -30,7 +30,6 @@ async function main() {
     throw new Error("Seed assets are incomplete. Run pnpm seed:provision first.");
   }
 
-  // Remove only records created by the previous deterministic-ID seed.
   // Database cascades clean related seeded rows without calling Mux or UploadThing.
   await db.course.deleteMany({
     where: {
@@ -132,7 +131,7 @@ async function main() {
       },
     });
 
-    const attachmentName = "Guía del arquitecto de software";
+    const attachmentName = "Software Architect Guide";
     if ("attachmentFile" in courseDefinition) {
       const attachment = manifest.files[courseDefinition.attachmentFile];
       const existingAttachment = await db.attachment.findFirst({

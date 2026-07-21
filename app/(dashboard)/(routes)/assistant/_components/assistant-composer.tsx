@@ -30,7 +30,7 @@ export function AssistantComposer({
         className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border bg-card p-2 shadow-sm focus-within:border-sky-400 focus-within:ring-2 focus-within:ring-sky-100"
       >
         <label htmlFor="course-assistant-input" className="sr-only">
-          Haz una pregunta sobre los cursos
+          Ask a question about courses
         </label>
         <textarea
           id="course-assistant-input"
@@ -42,7 +42,7 @@ export function AssistantComposer({
               onSubmit();
             }
           }}
-          placeholder="Pregunta por cursos, precios o temas..."
+          placeholder="Ask about courses, prices, or topics..."
           rows={1}
           className="max-h-32 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-sm outline-none placeholder:text-muted-foreground"
         />
@@ -52,7 +52,7 @@ export function AssistantComposer({
             size="icon"
             variant="outline"
             onClick={onStop}
-            aria-label="Detener respuesta"
+            aria-label="Stop response"
             className="shrink-0 rounded-xl"
           >
             <CircleStop className="size-4" />
@@ -62,7 +62,7 @@ export function AssistantComposer({
             type="submit"
             size="icon"
             disabled={!input.trim()}
-            aria-label="Enviar mensaje"
+            aria-label="Send message"
             className="shrink-0 rounded-xl bg-sky-600 hover:bg-sky-700"
           >
             <ArrowUp className="size-4" />
@@ -70,7 +70,7 @@ export function AssistantComposer({
         )}
       </form>
       <p className="mt-2 text-center text-[11px] text-muted-foreground">
-        Las recomendaciones se basan en los cursos publicados.
+        Recommendations are based on published courses.
       </p>
     </footer>
   );

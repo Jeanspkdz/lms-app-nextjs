@@ -27,7 +27,7 @@ export const columns: ColumnDef<Course>[] = [
           }}
           variant={"ghost"}
         >
-          Título
+          Title
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       );
@@ -43,7 +43,7 @@ export const columns: ColumnDef<Course>[] = [
           }}
           variant={"ghost"}
         >
-          Precio
+          Price
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       );
@@ -65,7 +65,7 @@ export const columns: ColumnDef<Course>[] = [
           }}
           variant={"ghost"}
         >
-          Publicación
+          Status
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       );
@@ -75,7 +75,7 @@ export const columns: ColumnDef<Course>[] = [
 
       return (
         <Badge className={cn("bg-slate-500", isPublished && "bg-sky-700")}>
-          {isPublished ? "Publicado" : "Borrador"}
+          {isPublished ? "Published" : "Draft"}
         </Badge>
       );
     },
@@ -90,7 +90,7 @@ export const columns: ColumnDef<Course>[] = [
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant={"ghost"} className="h-4 w-8 p-0">
-              <span className="sr-only">Abrir menú</span>
+              <span className="sr-only">Open menu</span>
               <MoreHorizontal />
             </Button>
           </DropdownMenuTrigger>
@@ -99,7 +99,7 @@ export const columns: ColumnDef<Course>[] = [
             <Link href={`/teacher/courses/${courseId}`}>
               <DropdownMenuItem className="cursor-pointer">
                 <Pencil className="w-4 h-4 mr-2" />
-                Editar
+                Edit
               </DropdownMenuItem>
             </Link>
           </DropdownMenuContent>

@@ -69,30 +69,30 @@ export const ChapterVideoForm = ({ initialData, courseId, chapterId }: ChapterVi
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}`, values);
-      toast.success("Capítulo actualizado");
+      toast.success("Chapter updated");
       toggleEdit(); // Return to the initial state
       router.refresh(); //Refresh the route to show latest data
     } catch (error) {
-      toast.error("Algo salió mal");
+      toast.error("Something went wrong");
     }
   };
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Video del capítulo
+        Chapter video
         <Button variant={"ghost"} onClick={toggleEdit}>
           {isEditing ? (
-            <>Cancelar</>
+            <>Cancel</>
           ) : !initialData.videoUrl ? (
             <>
               <PlusCircle className="h-4 w-4 mr-2" />
-              {"Agregar video"}
+              {"Add a video"}
             </>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              {"Editar video"}
+              {"Edit video"}
             </>
           )}
         </Button>
@@ -110,12 +110,12 @@ export const ChapterVideoForm = ({ initialData, courseId, chapterId }: ChapterVi
         ) : muxStatus === "errored" || muxStatus === "missing" ? (
           <div className="flex items-center justify-center h-60 bg-slate-200 rounded-md">
             <p className="text-sm text-red-500">
-              Mux no pudo procesar este video. Vuelve a subirlo.
+              Mux could not process this video. Please upload it again.
             </p>
           </div>
         ) : (
           <div className="flex items-center justify-center h-60 bg-slate-200 rounded-md">
-            <p className="text-sm text-slate-500">Mux todavía está procesando este video</p>
+            <p className="text-sm text-slate-500">Mux is still processing this video</p>
           </div>
         ))}
 
@@ -130,14 +130,14 @@ export const ChapterVideoForm = ({ initialData, courseId, chapterId }: ChapterVi
             }}
           />
 
-          <div className="text-xs text-muted-foreground mt-4">Sube el video de este capítulo</div>
+          <div className="text-xs text-muted-foreground mt-4">Upload the video for this chapter</div>
         </div>
       )}
 
       {initialData.videoUrl && !isEditing && (
         <div className="text-xs text-muted-foreground mt-2">
-          Los videos pueden tardar unos minutos en procesarse. Actualiza la página si el video no
-          aparece.
+          Videos may take a few minutes to process. Refresh the page if the video does not
+          appear.
         </div>
       )}
     </div>

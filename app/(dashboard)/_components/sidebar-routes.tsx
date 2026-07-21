@@ -7,17 +7,17 @@ import { usePathname } from "next/navigation";
 const guestRoutes = [
   {
     icon: Layout,
-    label: "Inicio",
+    label: "Home",
     href: "/",
   },
   {
     icon: Compass,
-    label: "Explorar",
+    label: "Explore",
     href: "/search",
   },
   {
     icon: Sparkles,
-    label: "Asistente IA",
+    label: "AI Assistant",
     href: "/assistant",
   },
 ];
@@ -25,12 +25,12 @@ const guestRoutes = [
 const teacherRoutes = [
   {
     icon: List,
-    label: "Cursos",
+    label: "Courses",
     href: "/teacher/courses",
   },
   {
     icon: BarChart,
-    label: "Analíticas",
+    label: "Analytics",
     href: "/teacher/analytics",
   },
 ];

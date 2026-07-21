@@ -1,10 +1,10 @@
 import { Compass, Sparkles } from "lucide-react";
 
 const suggestedPrompts = [
-  "¿Qué curso me recomiendas para aprender programación?",
-  "Muéstrame cursos por menos de $40",
-  "Quiero aprender una habilidad creativa",
-  "¿Qué cursos ofrecen una vista previa gratuita?",
+  "What course do you recommend for learning programming?",
+  "Show me courses under $40",
+  "I want to learn a creative skill",
+  "Which courses offer a free preview?",
 ];
 
 type AssistantEmptyStateProps = {
@@ -17,10 +17,9 @@ export function AssistantEmptyState({ onSelectPrompt }: AssistantEmptyStateProps
       <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
         <Compass className="size-8" />
       </div>
-      <h2 className="text-2xl font-semibold tracking-tight">¿Qué te gustaría aprender?</h2>
+      <h2 className="text-2xl font-semibold tracking-tight">What would you like to learn?</h2>
       <p className="mt-2 max-w-lg text-sm leading-6 text-muted-foreground">
-        Pregunta por temas, precios o niveles. El asistente utilizará el catálogo actual para
-        ayudarte a elegir.
+        Ask about topics, prices, or levels. The assistant will use the current catalog to help you choose.
       </p>
 
       <div className="mt-7 grid w-full gap-2 sm:grid-cols-2">

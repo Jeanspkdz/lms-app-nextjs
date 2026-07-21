@@ -18,7 +18,7 @@ interface ImageFormProps {
 }
 
 const formSchema = z.object({
-  imageUrl: z.string().min(1, { message: "La imagen es obligatoria" }),
+  imageUrl: z.string().min(1, { message: "Image is required" }),
 });
 
 export const ImageForm = ({ initialData, courseId }: ImageFormProps) => {
@@ -30,30 +30,30 @@ export const ImageForm = ({ initialData, courseId }: ImageFormProps) => {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.patch(`/api/courses/${courseId}`, values);
-      toast.success("Curso actualizado");
+      toast.success("Course updated");
       toggleEdit(); // Return to the initial state
       router.refresh(); //Refresh the route to show latest data
     } catch (error) {
-      toast.error("Ocurrió un error");
+      toast.error("An error occurred");
     }
   };
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Imagen del curso
+        Course image
         <Button variant={"ghost"} onClick={toggleEdit}>
           {isEditing ? (
-            <>Cancelar</>
+            <>Cancel</>
           ) : !initialData.imageUrl ? (
             <>
               <PlusCircle className="h-4 w-4 mr-2" />
-              {"Agregar imagen"}
+              {"Add an image"}
             </>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              {"Editar imagen"}
+              {"Edit image"}
             </>
           )}
         </Button>
@@ -67,7 +67,7 @@ export const ImageForm = ({ initialData, courseId }: ImageFormProps) => {
         ) : (
           <div className="relative aspect-video mt-2">
             <Image
-              alt="Imagen del curso"
+              alt="Course image"
               fill
               className="object-cover rounded-md"
               src={initialData.imageUrl}
@@ -87,7 +87,7 @@ export const ImageForm = ({ initialData, courseId }: ImageFormProps) => {
           />
 
           <div className="text-xs text-muted-foreground mt-4">
-            Se recomienda una relación de aspecto de 16:9
+            16:9 aspect ratio recommended
           </div>
         </div>
       )}

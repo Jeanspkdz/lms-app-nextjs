@@ -22,7 +22,7 @@ import Link from "next/link";
 import { Prisma } from "@prisma/client";
 
 const formSchema = z.object({
-  title: z.string().min(1, { message: "El título es obligatorio" }),
+  title: z.string().min(1, { message: "Title is required" }),
 });
 
 export default function CreateCoursePage() {
@@ -41,18 +41,18 @@ export default function CreateCoursePage() {
     try {
       const response = await axios.post<Prisma.CourseCreateInput>("/api/courses", values);
       router.push(`/teacher/courses/${response.data.id}`);
-      toast.success("Curso creado");
+      toast.success("Course created");
     } catch (error) {
-      toast.error("Algo salió mal");
+      toast.error("Something went wrong");
     }
   };
 
   return (
     <div className="max-w-5xl mx-auto flex md:items-center md:justify-center h-full p-6">
       <div>
-        <h1 className="text-2xl">Ponle nombre a tu curso</h1>
+        <h1 className="text-2xl">Name your course</h1>
 
-        <p className="text-sm text-slate-600">¿Cómo te gustaría llamar a tu curso?</p>
+        <p className="text-sm text-slate-600">What would you like to call your course?</p>
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8 mt-8">
@@ -61,17 +61,17 @@ export default function CreateCoursePage() {
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Título del curso</FormLabel>
+                  <FormLabel>Course title</FormLabel>
 
                   <FormControl>
                     <Input
                       disabled={isSubmitting}
-                      placeholder="p. ej. 'Desarrollo web avanzado'"
+                      placeholder="e.g. 'Advanced Web Development'"
                       {...field}
                     />
                   </FormControl>
 
-                  <FormDescription>¿Qué enseñarás en este curso?</FormDescription>
+                  <FormDescription>What will you teach in this course?</FormDescription>
 
                   <FormMessage />
                 </FormItem>
@@ -81,12 +81,12 @@ export default function CreateCoursePage() {
             <div className="flex items-center gap-x-2">
               <Link href={"/"}>
                 <Button type="button" variant={"ghost"}>
-                  Cancelar
+                  Cancel
                 </Button>
               </Link>
 
               <Button type="submit" disabled={!isValid || isSubmitting}>
-                Continuar
+                Continue
               </Button>
             </div>
           </form>

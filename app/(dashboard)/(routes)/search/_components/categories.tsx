@@ -23,13 +23,7 @@ const iconsMap: Record<Category["name"], IconType> = {
   Accounting: FcSalesPerformance,
   Engineering: FcEngineering,
   Filming: FcFilmReel,
-  "Ciencias de la Computación": FcMultipleDevices,
-  Música: FcMusic,
-  "Entrenamiento físico": FcSportsMode,
-  Fotografía: FcOldTimeCamera,
-  Contabilidad: FcSalesPerformance,
-  Ingeniería: FcEngineering,
-  "Producción audiovisual": FcFilmReel,
+
 };
 
 interface CategoriesProps {

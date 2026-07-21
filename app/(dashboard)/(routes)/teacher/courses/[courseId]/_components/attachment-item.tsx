@@ -20,10 +20,10 @@ export default function AttachmentItem({ attachment, courseId }: AttachmentItemP
     try {
       setIsLoading(true);
       await axios.delete(`/api/courses/${courseId}/attachments/${attachmentId}`);
-      toast.success("Archivo adjunto eliminado");
+      toast.success("Attachment deleted");
       router.refresh();
     } catch (error) {
-      toast.error("Algo salió mal");
+      toast.error("Something went wrong");
     } finally {
       setIsLoading(false);
     }

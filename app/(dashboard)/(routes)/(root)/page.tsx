@@ -15,10 +15,10 @@ export default async function DashboardPage() {
   return (
     <div className="p-6 space-y-2">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <InfoCard icon={Clock} label="En progreso" numberOfItems={coursesInProgress.length} />
+        <InfoCard icon={Clock} label="In Progress" numberOfItems={coursesInProgress.length} />
         <InfoCard
           icon={CheckCircle}
-          label="Completados"
+          label="Completed"
           numberOfItems={completedCourses.length}
           variant="success"
         />

@@ -36,11 +36,11 @@ export default async function CourseChapterPage({
   return (
     <div>
       {userProgress?.isCompleted && (
-        <Banner label="Ya completaste este capítulo" variant={"success"} />
+        <Banner label="You already completed this chapter" variant={"success"} />
       )}
 
       {isLocked && (
-        <Banner label="Debes comprar este curso para ver el capítulo" variant={"warning"} />
+        <Banner label="You need to purchase this course to view the chapter" variant={"warning"} />
       )}
 
       <div className="flex flex-col max-w-4xl mx-auto pb-20">

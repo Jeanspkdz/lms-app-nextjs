@@ -20,7 +20,7 @@ interface ChapterTitleFormProps {
 }
 
 const formSchema = z.object({
-  title: z.string().min(1, { message: "El título es obligatorio" }),
+  title: z.string().min(1, { message: "Title is required" }),
 });
 
 export const ChapterTitleForm = ({ initialData, courseId, chapterId }: ChapterTitleFormProps) => {
@@ -39,25 +39,25 @@ export const ChapterTitleForm = ({ initialData, courseId, chapterId }: ChapterTi
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}`, values);
-      toast.success("Capítulo actualizado");
+      toast.success("Chapter updated");
       toggleEdit(); // Return to the initial state
       router.refresh();
     } catch (error) {
-      toast.error("Algo salió mal");
+      toast.error("Something went wrong");
     }
   };
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Título del capítulo
+        Chapter title
         <Button variant={"ghost"} onClick={toggleEdit}>
           {isEditing ? (
-            <>Cancelar</>
+            <>Cancel</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Editar título
+              Edit title
             </>
           )}
         </Button>
@@ -76,7 +76,7 @@ export const ChapterTitleForm = ({ initialData, courseId, chapterId }: ChapterTi
                   <FormControl>
                     <Input
                       disabled={isSubmitting}
-                      placeholder="Ej.: Introducción al curso"
+                      placeholder="e.g. Introduction to the course"
                       {...field}
                     />
                   </FormControl>
@@ -88,7 +88,7 @@ export const ChapterTitleForm = ({ initialData, courseId, chapterId }: ChapterTi
 
             <div className="flex items-center gap-x-2">
               <Button disabled={!isValid || isSubmitting} type="submit">
-                Guardar
+                Save
               </Button>
             </div>
           </form>

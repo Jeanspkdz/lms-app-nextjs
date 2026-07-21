@@ -25,13 +25,13 @@ export const CoursesActions = ({ disabled, courseId, isPublished }: CoursesActio
       setIsLoading(true);
 
       await axios.patch(`/api/courses/${courseId}/${isPublished ? "unpublish" : "publish"}`);
-      toast.success(`Curso ${isPublished ? "despublicado" : "publicado"}`);
+      toast.success(`Course ${isPublished ? "unpublished" : "published"}`);
 
       if (!isPublished) confetti.onOpen();
 
       router.refresh();
     } catch (error) {
-      toast.error("Algo salió mal");
+      toast.error("Something went wrong");
     } finally {
       setIsLoading(false);
     }
@@ -43,11 +43,11 @@ export const CoursesActions = ({ disabled, courseId, isPublished }: CoursesActio
 
       await axios.delete(`/api/courses/${courseId}`);
 
-      toast.success("Curso eliminado");
+      toast.success("Course deleted");
       router.push(`/teacher/courses`);
       router.refresh();
     } catch (error) {
-      toast.error("Algo salió mal");
+      toast.error("Something went wrong");
     } finally {
       setIsLoading(false);
     }
@@ -61,7 +61,7 @@ export const CoursesActions = ({ disabled, courseId, isPublished }: CoursesActio
         variant={"outline"}
         size={"sm"}
       >
-        {isPublished ? "Despublicar" : "Publicar"}
+        {isPublished ? "Unpublish" : "Publish"}
       </Button>
 
       <ConfirmModal onConfirm={onDelete}>

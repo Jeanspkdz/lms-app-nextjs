@@ -29,10 +29,10 @@ export const ChapterActions = ({
       setIsLoading(true);
 
       await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}/state`);
-      toast.success(`Capítulo ${isPublished ? "despublicado" : "publicado"}`);
+      toast.success(`Chapter ${isPublished ? "unpublished" : "published"}`);
       router.refresh();
     } catch (error) {
-      toast.error("Algo salió mal");
+      toast.error("Something went wrong");
     } finally {
       setIsLoading(false);
     }
@@ -44,11 +44,11 @@ export const ChapterActions = ({
 
       await axios.delete(`/api/courses/${courseId}/chapters/${chapterId}`);
 
-      toast.success("Capítulo eliminado");
+      toast.success("Chapter deleted");
       router.push(`/teacher/courses/${courseId}`);
       router.refresh();
     } catch (error) {
-      toast.error("Algo salió mal");
+      toast.error("Something went wrong");
     } finally {
       setIsLoading(false);
     }
@@ -62,7 +62,7 @@ export const ChapterActions = ({
         variant={"outline"}
         size={"sm"}
       >
-        {isPublished ? "Despublicar" : "Publicar"}
+        {isPublished ? "Unpublish" : "Publish"}
       </Button>
 
       <ConfirmModal onConfirm={onDelete}>

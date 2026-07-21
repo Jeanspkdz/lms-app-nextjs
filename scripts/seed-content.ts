@@ -4,190 +4,190 @@ export const SEED_COURSES = [
   {
     slug: "computer-science",
     category: "Computer Science",
-    title: "Desarrollo Web Moderno con Next.js",
+    title: "Modern Web Development with Next.js",
     description:
-      "<p>Aprende a construir aplicaciones web modernas con Next.js, React y TypeScript. Desde los fundamentos del App Router hasta la creación de una experiencia completa lista para producción.</p>",
+      "<p>Learn to build modern web applications with Next.js, React, and TypeScript. From the fundamentals of the App Router to creating a complete production-ready experience.</p>",
     price: 49.99,
     coverFile: "course cover image-programming.jpg",
     videoFile: "video-1-tec.mp4",
     attachmentFile: "guia-arquitecto-software.png",
     chapters: [
       {
-        title: "Fundamentos del desarrollo moderno",
+        title: "Fundamentals of Modern Development",
         description:
-          "<p>Conoce la arquitectura de una aplicación moderna, el papel de React y las ventajas principales de Next.js.</p>",
+          "<p>Learn about the architecture of a modern application, the role of React, and the main advantages of Next.js.</p>",
       },
       {
-        title: "Componentes y navegación",
+        title: "Components and Navigation",
         description:
-          "<p>Construye componentes reutilizables y organiza la navegación con el App Router de Next.js.</p>",
+          "<p>Build reusable components and organize navigation with the Next.js App Router.</p>",
       },
       {
-        title: "Construcción del proyecto final",
+        title: "Building the Final Project",
         description:
-          "<p>Integra los conceptos del curso en una aplicación completa y preparada para ser desplegada.</p>",
+          "<p>Integrate the course concepts into a complete application ready for deployment.</p>",
       },
     ],
   },
   {
     slug: "music",
     category: "Music",
-    title: "Fundamentos de Producción Musical",
+    title: "Music Production Fundamentals",
     description:
-      "<p>Descubre las bases del sonido, la composición y la producción digital para transformar una idea musical en una pista terminada.</p>",
+      "<p>Discover the basics of sound, composition, and digital production to transform a musical idea into a finished track.</p>",
     price: 34.99,
     coverFile: "course cover image-music.jpeg",
     videoFile: "video-3-random.mp4",
     chapters: [
       {
-        title: "Introducción al sonido",
+        title: "Introduction to Sound",
         description:
-          "<p>Comprende frecuencia, amplitud, timbre y los elementos esenciales de una señal de audio.</p>",
+          "<p>Understand frequency, amplitude, timbre, and the essential elements of an audio signal.</p>",
       },
       {
-        title: "Ritmo, melodía y armonía",
+        title: "Rhythm, Melody, and Harmony",
         description:
-          "<p>Combina los elementos musicales que dan estructura, emoción e identidad a una composición.</p>",
+          "<p>Combine the musical elements that give structure, emotion, and identity to a composition.</p>",
       },
       {
-        title: "Producción de una pista",
+        title: "Producing a Track",
         description:
-          "<p>Organiza, mezcla y presenta una pieza musical utilizando un flujo de producción práctico.</p>",
+          "<p>Organize, mix, and present a musical piece using a practical production workflow.</p>",
       },
     ],
   },
   {
     slug: "fitness",
     category: "Fitness",
-    title: "Entrenamiento Funcional desde Cero",
+    title: "Functional Training from Scratch",
     description:
-      "<p>Desarrolla fuerza, movilidad y resistencia con rutinas funcionales progresivas que puedes adaptar a tu nivel.</p>",
+      "<p>Develop strength, mobility, and endurance with progressive functional routines you can adapt to your level.</p>",
     price: 29.99,
     coverFile: "course cover image-fitness.jpg",
     videoFile: "video-3-random.mp4",
     chapters: [
       {
-        title: "Preparación y movilidad",
+        title: "Preparation and Mobility",
         description:
-          "<p>Aprende a preparar articulaciones y músculos para entrenar con mayor seguridad y control.</p>",
+          "<p>Learn to prepare joints and muscles for safer, more controlled training.</p>",
       },
       {
-        title: "Rutina de fuerza funcional",
+        title: "Functional Strength Routine",
         description:
-          "<p>Practica patrones fundamentales de movimiento para fortalecer todo el cuerpo.</p>",
+          "<p>Practice fundamental movement patterns to strengthen the entire body.</p>",
       },
       {
-        title: "Plan semanal de entrenamiento",
+        title: "Weekly Training Plan",
         description:
-          "<p>Organiza sesiones equilibradas de fuerza, movilidad y recuperación durante la semana.</p>",
+          "<p>Organize balanced sessions of strength, mobility, and recovery throughout the week.</p>",
       },
     ],
   },
   {
     slug: "photography",
     category: "Photography",
-    title: "Fotografía Digital: Composición y Luz",
+    title: "Digital Photography: Composition and Light",
     description:
-      "<p>Domina los fundamentos de cámara, composición e iluminación para crear fotografías claras, expresivas y profesionales.</p>",
+      "<p>Master the fundamentals of camera, composition, and lighting to create clear, expressive, and professional photographs.</p>",
     price: 39.99,
     coverFile: "course cover image-business.jpg",
     videoFile: "video-4-business.mp4",
     chapters: [
       {
-        title: "Configuración de la cámara",
+        title: "Camera Settings",
         description:
-          "<p>Controla apertura, velocidad e ISO para exponer correctamente cada fotografía.</p>",
+          "<p>Control aperture, shutter speed, and ISO to properly expose each photograph.</p>",
       },
       {
-        title: "Composición visual",
+        title: "Visual Composition",
         description:
-          "<p>Utiliza encuadre, equilibrio y puntos de interés para dirigir la mirada del espectador.</p>",
+          "<p>Use framing, balance, and points of interest to guide the viewer's eye.</p>",
       },
       {
-        title: "Iluminación y edición",
+        title: "Lighting and Editing",
         description:
-          "<p>Trabaja con luz natural y ajustes de edición para reforzar el resultado final.</p>",
+          "<p>Work with natural light and editing adjustments to enhance the final result.</p>",
       },
     ],
   },
   {
     slug: "accounting",
     category: "Accounting",
-    title: "Contabilidad Práctica para Emprendedores",
+    title: "Practical Accounting for Entrepreneurs",
     description:
-      "<p>Organiza las finanzas de un negocio comprendiendo ingresos, gastos, balances y decisiones basadas en información contable.</p>",
+      "<p>Organize business finances by understanding income, expenses, balances, and decisions based on accounting information.</p>",
     price: 44.99,
     coverFile: "course cover image-accounting.jpg",
     videoFile: "video-4-business.mp4",
     chapters: [
       {
-        title: "Conceptos contables esenciales",
+        title: "Essential Accounting Concepts",
         description:
-          "<p>Identifica activos, pasivos, patrimonio y los principios que sostienen un registro ordenado.</p>",
+          "<p>Identify assets, liabilities, equity, and the principles that support orderly record-keeping.</p>",
       },
       {
-        title: "Ingresos, gastos y balances",
+        title: "Income, Expenses, and Balances",
         description:
-          "<p>Registra operaciones y analiza cómo afectan la situación financiera del negocio.</p>",
+          "<p>Record transactions and analyze how they affect the financial situation of the business.</p>",
       },
       {
-        title: "Control financiero del negocio",
+        title: "Business Financial Control",
         description:
-          "<p>Interpreta reportes sencillos para planificar, controlar costos y tomar mejores decisiones.</p>",
+          "<p>Interpret simple reports to plan, control costs, and make better decisions.</p>",
       },
     ],
   },
   {
     slug: "engineering",
     category: "Engineering",
-    title: "Fundamentos de Ingeniería de Software",
+    title: "Software Engineering Fundamentals",
     description:
-      "<p>Aprende a analizar, diseñar y mantener sistemas de software con prácticas que mejoran su calidad y evolución.</p>",
+      "<p>Learn to analyze, design, and maintain software systems with practices that improve quality and evolution.</p>",
     price: 54.99,
     coverFile: "course cover image-engineerring.jpg",
     videoFile: "video-2-tec.mp4",
     chapters: [
       {
-        title: "Análisis y requisitos",
+        title: "Analysis and Requirements",
         description:
-          "<p>Transforma necesidades reales en requisitos claros, verificables y útiles para el equipo.</p>",
+          "<p>Transform real needs into clear, verifiable, and useful requirements for the team.</p>",
       },
       {
-        title: "Arquitectura y diseño",
+        title: "Architecture and Design",
         description:
-          "<p>Organiza componentes y responsabilidades para construir sistemas comprensibles y escalables.</p>",
+          "<p>Organize components and responsibilities to build understandable and scalable systems.</p>",
       },
       {
-        title: "Calidad y mantenimiento",
+        title: "Quality and Maintenance",
         description:
-          "<p>Aplica pruebas, revisión y mejora continua para reducir riesgos durante la evolución del software.</p>",
+          "<p>Apply testing, review, and continuous improvement to reduce risks during software evolution.</p>",
       },
     ],
   },
   {
     slug: "filming",
     category: "Filming",
-    title: "Producción Audiovisual: de la Idea al Rodaje",
+    title: "Audiovisual Production: From Idea to Shooting",
     description:
-      "<p>Convierte una idea en una pieza audiovisual mediante planificación, lenguaje visual, grabación y posproducción.</p>",
+      "<p>Turn an idea into an audiovisual piece through planning, visual language, recording, and post-production.</p>",
     price: 39.99,
     coverFile: "course cover image-filming.webp",
     videoFile: "video-1-tec.mp4",
     chapters: [
       {
-        title: "Desarrollo de la idea",
+        title: "Idea Development",
         description:
-          "<p>Define el propósito, la audiencia y la estructura narrativa de una producción audiovisual.</p>",
+          "<p>Define the purpose, audience, and narrative structure of an audiovisual production.</p>",
       },
       {
-        title: "Preproducción y planificación",
+        title: "Pre-production and Planning",
         description:
-          "<p>Organiza guion, recursos, locaciones y tiempos antes de iniciar el rodaje.</p>",
+          "<p>Organize script, resources, locations, and schedules before starting the shoot.</p>",
       },
       {
-        title: "Grabación y posproducción",
+        title: "Recording and Post-production",
         description:
-          "<p>Captura material consistente y construye el resultado final mediante edición y acabado.</p>",
+          "<p>Capture consistent footage and build the final result through editing and finishing.</p>",
       },
     ],
   },

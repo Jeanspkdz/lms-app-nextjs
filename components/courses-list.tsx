@@ -30,7 +30,7 @@ export const CoursesList = ({ items }: CoursesListProps) => {
           ))}
         </div>
       ) : (
-        <p className="text-center text-sm text-muted-foreground mt-10">No se encontraron cursos</p>
+        <p className="text-center text-sm text-muted-foreground mt-10">No courses found</p>
       )}
     </div>
   );

@@ -22,7 +22,7 @@ export const CourseEnrollButton = ({ courseId, price }: CourseEnrollButtonProps)
       const { data } = await axios.post(`/api/courses/${courseId}/checkout`);
       window.location.assign(data.url);
     } catch (error) {
-      toast.error("Algo salió mal");
+      toast.error("Something went wrong");
     } finally {
       setIsLoading(false);
     }
@@ -30,7 +30,7 @@ export const CourseEnrollButton = ({ courseId, price }: CourseEnrollButtonProps)
 
   return (
     <Button className="w-full md:w-auto" onClick={handlePayment} disabled={isLoading}>
-      Inscribirse por {formatPrice(price!)}
+      Enroll for {formatPrice(price!)}
     </Button>
   );
 };

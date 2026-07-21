@@ -55,25 +55,25 @@ export const ChapterAccessForm = ({ initialData, courseId, chapterId }: ChapterA
       console.log(values);
 
       await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}`, values);
-      toast.success("Capítulo actualizado");
+      toast.success("Chapter updated");
       toggleEdit(); // Return to the initial state
       router.refresh(); //Refresh the route to show latest data
     } catch (error) {
-      toast.error("Algo salió mal");
+      toast.error("Something went wrong");
     }
   };
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Acceso al capítulo
+        Chapter access
         <Button variant={"ghost"} onClick={toggleEdit}>
           {isEditing ? (
-            <>Cancelar</>
+            <>Cancel</>
           ) : (
             <>
               <Pencil className="h-4 w-4 mr-2" />
-              Editar acceso
+              Edit access
             </>
           )}
         </Button>
@@ -82,8 +82,8 @@ export const ChapterAccessForm = ({ initialData, courseId, chapterId }: ChapterA
       {!isEditing && (
         <p className={cn("text-sm mt-2", !initialData.isFree && "text-slate-500 italic")}>
           {initialData.isFree
-            ? "Este capítulo tiene vista previa gratuita"
-            : "Este capítulo no es gratuito"}
+            ? "This chapter has a free preview"
+            : "This chapter is not free"}
         </p>
       )}
 
@@ -101,7 +101,7 @@ export const ChapterAccessForm = ({ initialData, courseId, chapterId }: ChapterA
 
                   <div className="space-y-1 leading-none">
                     <FormDescription>
-                      Marca esta casilla si quieres ofrecer una vista previa gratuita del capítulo
+                      Check this box if you want to offer a free preview of this chapter
                     </FormDescription>
                   </div>
                 </FormItem>
@@ -110,7 +110,7 @@ export const ChapterAccessForm = ({ initialData, courseId, chapterId }: ChapterA
 
             <div className="flex items-center gap-x-2">
               <Button disabled={!isValid || isSubmitting} type="submit">
-                Guardar
+                Save
               </Button>
             </div>
           </form>

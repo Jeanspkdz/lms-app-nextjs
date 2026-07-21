@@ -10,6 +10,6 @@ export function removeHtml(value: string | null) {
     value
       ?.replace(/<[^>]*>/g, " ")
       .replace(/\s+/g, " ")
-      .trim() || "Sin descripción"
+      .trim() || "No description"
   );
 }

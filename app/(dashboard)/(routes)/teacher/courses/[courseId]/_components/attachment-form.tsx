@@ -33,25 +33,25 @@ export const AttachmentForm = ({ initialData, courseId }: AttachmentFormProps) =
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await axios.post(`/api/courses/${courseId}/attachments`, values);
-      toast.success("Curso actualizado");
+      toast.success("Course updated");
       toggleEdit(); // Return to the initial state
       router.refresh(); //Refresh the route to show latest data
     } catch (error) {
-      toast.error("Ocurrió un error");
+      toast.error("An error occurred");
     }
   };
 
   return (
     <div className="mt-6 border bg-slate-100 rounded-md p-4">
       <div className="font-medium flex items-center justify-between">
-        Archivos adjuntos del curso
+        Course attachments
         <Button variant={"ghost"} onClick={toggleEdit}>
           {isEditing ? (
-            <>Cancelar</>
+            <>Cancel</>
           ) : (
             <>
               <PlusCircle className="h-4 w-4 mr-2" />
-              {"Agregar un archivo"}
+              {"Add a file"}
             </>
           )}
         </Button>
@@ -60,7 +60,7 @@ export const AttachmentForm = ({ initialData, courseId }: AttachmentFormProps) =
       {!isEditing && (
         <>
           {initialData.attachments.length === 0 ? (
-            <p className="text-slate-500 text-sm italic mt-2">Aún no hay archivos adjuntos</p>
+            <p className="text-slate-500 text-sm italic mt-2">No attachments yet</p>
           ) : (
             <div className="space-y-2">
               {initialData.attachments.map((attachment) => (
@@ -83,7 +83,7 @@ export const AttachmentForm = ({ initialData, courseId }: AttachmentFormProps) =
           />
 
           <div className="text-xs text-muted-foreground mt-4">
-            Agrega cualquier archivo que tus estudiantes puedan necesitar para completar el curso.
+            Add any files your students might need to complete the course.
           </div>
         </div>
       )}

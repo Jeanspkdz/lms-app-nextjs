@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Learnova",
-  description: "Aprende en línea, descubre nuevos cursos y gestiona fácilmente tu progreso.",
+  description: "Learn online, discover new courses, and easily manage your progress.",
 };
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider afterSignOutUrl="/">
-      <html lang="es">
+      <html lang="en">
         <body className={`${inter.className} overflow-x-hidden`}>
           {children}
           <ConfettiProvider />

@@ -36,7 +36,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     <div className="p-6">
       <div className="md:hidden block mb-6">
           <SearchInput />
-        {/* <Suspense fallback={<p>Cargando buscador...</p>}> */}
+        {/* <Suspense fallback={<p>Loading search...</p>}> */}
         {/* </Suspense> */}
       </div>
 
